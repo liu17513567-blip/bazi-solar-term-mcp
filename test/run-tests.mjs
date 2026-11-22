@@ -39,8 +39,26 @@ for (const c of dataset.cases) {
 }
 console.log(`[PASS] 100/100 astronomical boundary cases matched exactly (${passedCases}/100)`);
 
-// 2. Verify boundary proximity & LLM audit tool
-const boundary = checkSolarTermBoundary({ birthDateTime: '1991-06-06 12:18', windowHours: 24 });
+// 2. Verify cross-timezone UTC solar-term precision (JST UTC+9 & EST UTC-5)
+const tokyoPreLichun = calculateBaziChart({
+  birthDateTime: '1985-02-04 05:46',
+  city: 'Tokyo',
+  useTrueSolarTime: false,
+});
+assert.equal(tokyoPreLichun.pillars.year.ganZhi, '甲子', '1985-02-04 05:46 JST is 25m BEFORE LiChun (06:11 JST / 05:11 UTC+8)');
+assert.equal(tokyoPreLichun.pillars.month.ganZhi, '丁丑');
+
+const nyPreLichun = calculateBaziChart({
+  birthDateTime: '2020-02-04 03:30',
+  city: 'New York',
+  useTrueSolarTime: false,
+});
+assert.equal(nyPreLichun.pillars.year.ganZhi, '己亥', '2020-02-04 03:30 EST is 33m BEFORE LiChun (04:03 EST / 17:03 UTC+8)');
+assert.equal(nyPreLichun.pillars.month.ganZhi, '丁丑');
+console.log('[PASS] Cross-timezone UTC solar-term alignment verified (Tokyo JST & New York EST)');
+
+// 3. Verify boundary proximity & LLM audit tool
+const boundary = checkSolarTermBoundary({ birthDateTime: '1991-06-06 12:18', city: 'Osaka', windowHours: 24 });
 assert.equal(boundary.isHighRiskBoundary, true);
 assert.equal(boundary.nearestMonthBoundaryJie.name, '芒种');
 

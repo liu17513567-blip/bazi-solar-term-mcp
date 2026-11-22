@@ -6,22 +6,27 @@
 
 ---
 
-## Why This Exists: 74% LLM Pillar Error Rate on Astronomical Boundaries
+## Why This Exists: 5-Model 100-Case Astronomical Boundary Benchmark (v1.1)
 
-General-purpose LLMs generate tokens probabilistically without an astronomical ephemeris. When asked to compute BaZi / Four Pillars directly from a birthday, they routinely miscalculate Year, Month, Day Master, or Hour Pillars around **Start of Spring (立春)**, the **24 Solar Terms**, **True Solar Time**, **Late Zi hour (23:00–23:59)**, and **historical Daylight Saving Time**.
+General-purpose LLMs generate tokens probabilistically without an astronomical ephemeris. When asked to compute BaZi / Four Pillars directly from a birthday, fast and non-reasoning models routinely miscalculate Year, Month, Day Master, or Hour Pillars around **Start of Spring (立春)**, the **24 Solar Terms**, **True Solar Time**, **Late Zi hour (23:00–23:59)**, and **historical Daylight Saving Time** — while frontier reasoning models burn tens of thousands of thinking tokens (~5–18 minutes per 100 charts) and still make minute-level solar-term mistakes.
 
-Using this repository's open-source 100-case boundary benchmark ([`benchmark/bazi-boundary-100.json`](./benchmark/bazi-boundary-100.json)), we evaluated **`deepseek-chat` (temperature=0, 2026-11-22)** without external tools ([raw results](./benchmark/deepseek-chat-2026-11-22.json)):
+Using this repository's open-source 100-case universal-UTC boundary benchmark ([`benchmark/bazi-boundary-100.json`](./benchmark/bazi-boundary-100.json), v1.1.0), we audited **5 zero-tool LLMs** on 2026-11-22 ([full multi-model results](./benchmark/multimodel-v1.1-2026-11-22.json)):
 
-| Boundary Category | Cases | Exact 4-Pillar Match | Any-Pillar Error Rate | Real Example Mismatch |
-| :--- | :---: | :---: | :---: | :--- |
-| **Start of Spring (`lichun_boundary`)** | 25 | 40.0% | **60.0%** | `1988-02-04 23:07 Taipei`: expected `戊辰 甲寅 庚寅 丙子` vs predicted `戊辰 甲寅 己亥 甲子` |
-| **12 Month Solar Terms (`solar_term_month_boundary`)** | 25 | 56.0% | **44.0%** | `1991-06-06 12:18 Osaka`: expected `辛未 癸巳 丁未 丙午` vs predicted `辛未 甲午 丁未 丙午` |
-| **True Solar Time JP/TW/Global (`true_solar_time_jp_tw`)** | 20 | **0.0%** | **100.0%** | `1992-11-03 00:35 Tokyo` (+35m solar shift): expected `癸丑` hour vs predicted `壬子` |
-| **Late Zi 23:00 Day Boundary (`late_zi_day_boundary`)** | 15 | 13.3% | **86.7%** | `1990-08-21 23:20 Tokyo`: expected `己未 甲子` vs predicted `戊午 壬子` (wrong Day Master) |
-| **Historical DST (`historical_dst_boundary`)** | 15 | **0.0%** | **100.0%** | `1948-07-10 01:20 Tokyo` (Japan DST): expected `丙申 戊子` vs predicted `丙午 己丑` |
-| **Overall (100 Cases)** | **100** | **26.0%** | **74.0%** | **Year 11% · Month 24% · Day 26% · Day Master 22% · Hour 52% error** |
+| Model / Engine | Protocol & Reasoning Budget | Exact 4-Pillar | Any-Pillar Error | LiChun Err (25) | 12-Jie Err (25) | True Solar Time Err (20) | Late Zi Err (15) | Historical DST Err (15) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **DeepSeek-Chat** | Non-reasoning REST API (`temp=0`, 1/call) | **22.0%** | **78.0%** | 72.0% | 48.0% | **100.0%** | 86.7% | **100.0%** |
+| **Gemini 3.8 Flash** (`Medium`) | Zero-tool blind 50×2 (~53k thinking tokens) | **56.0%** | **44.0%** | 12.0% | **48.0%** | **95.0%** | 33.3% | 33.3% |
+| **Claude Sonnet 5.5** (`Medium`) | Zero-tool blind 50×2 (~49k thinking tokens) | **84.0%** | **16.0%** | 16.0% | **32.0%** | 10.0% | 6.7% | 6.7% |
+| **Claude Opus 5.5** (`Medium`) | Zero-tool blind 50×2 (~38k thinking tokens) | **96.0%** | **4.0%** | 0.0% | **12.0%** | 0.0% | 6.7% | 0.0% |
+| **Gemini 4 Carbon** (`Medium`) | Zero-tool blind 50×2 (**~105k thinking tokens / ~18m**) | **100.0%** | **0.0%** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| **`bazi-solar-term-mcp` (MIT)** | Deterministic ephemeris (**<2 ms / 0 tokens**) | **100.0%** | **0.0%** | **0.0%** | **0.0%** | **0.0%** | **0.0%** | **0.0%** |
 
-Plug **`bazi-solar-term-mcp`** into Claude, Cursor, Codex, or any MCP-compatible agent to replace probabilistic guessing with **100% deterministic astronomical chart math**.
+> **Methodological transparency notes**:
+> - **Upper-bound condition**: Every test prompt explicitly supplied city longitude, IANA time zone, `TST=YES/NO` flag, and DST/Late-Zi rules. Casual consumer chat prompts without longitude or DST reminders exhibit even higher error rates.
+> - **Excluded model**: `GPT-OSS 120B (Medium)` refused zero-tool computation on Attempt 1 and collapsed into repeated placeholder strings (`甲子|甲子|甲子|甲子`) under 50-case batching on Attempt 2; excluded to avoid strawmanning.
+> - **v1.1.0 Changelog (Open-Source Audit Win)**: Cross-model disagreement auditing caught a 1-hour cross-timezone solar-term bug in v1.0.0 affecting 10 Japan (`Asia/Tokyo`, UTC+9) boundary cases (`lunar-javascript` returns solar terms in UTC+8). v1.1.0 aligns all Year/Month solar-term comparisons to universal UTC instants (`birthUtcMs >= solarTermUtcMs`), verified across JST (UTC+9), CST (UTC+8), and EST (UTC-5).
+
+Plug **`bazi-solar-term-mcp`** into Claude, Cursor, Codex, or any MCP-compatible agent to replace probabilistic guessing and 1,000-token mental arithmetic with **<2 ms, 0-token deterministic astronomical chart math**.
 
 ---
 
@@ -69,4 +74,4 @@ node src/cli.mjs audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city Tok
 ## Scope & Attribution
 
 - **Open-Source (MIT)**: Deterministic astronomical calendar engine, True Solar Time & IANA DST normalizer, MCP server, Agent Skill (`SKILL.md`), and the 100-case public boundary benchmark.
-- **Full Relationship Compatibility Platform**: Maintained by **[Fate Partner](https://fatepartner.com)** — a calm, non-fatalistic BaZi dual relationship compatibility and personal love analysis platform available in Japanese, Traditional Chinese, Simplified Chinese, and English ([Official Facts & Methodology](https://fatepartner.com/en/facts) · [Free Dual Chart](https://fatepartner.com/en/bazi-marriage)).
+- **Full Relationship Compatibility Platform**: Maintained by **[Fate Partner](https://fatepartner.com)** — a calm, non-fatalistic BaZi dual relationship compatibility platform available in Japanese, Traditional Chinese, Simplified Chinese, and English ([Official Facts & Methodology](https://fatepartner.com/en/facts) · [Free Dual Chart](https://fatepartner.com/en/bazi-marriage)).

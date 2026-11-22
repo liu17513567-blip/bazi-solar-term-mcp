@@ -1,14 +1,15 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "generatedAt": "2026-11-22",
   "source": "https://fatepartner.com",
   "methodology": {
     "calendarBase": "lunar-javascript (MIT) astronomical 24 solar terms + exact minute transition",
-    "yearBoundary": "Exact astronomical LiChun (立春) transition instant",
-    "monthBoundary": "Exact astronomical 12 Jie (十二节) transition instants + Wu-Hu-Dun",
+    "yearBoundary": "Exact universal UTC astronomical LiChun (立春) instant aligned to birthplace IANA time zone (JST/CST/EST/UTC)",
+    "monthBoundary": "Exact universal UTC astronomical 12 Jie (十二节) instant aligned to birthplace IANA time zone + Wu-Hu-Dun",
     "dayBoundary": "23:00 (Late Zi advances Day Pillar; Year/Month follow actual moment)",
     "trueSolarTime": "Birthplace longitude offset + NOAA equation of time (enabled for true_solar_time_jp_tw)",
-    "dstPolicy": "IANA historical DST rollback via Node ICU Intl.DateTimeFormat"
+    "dstPolicy": "IANA historical DST rollback via Node ICU Intl.DateTimeFormat",
+    "changelogV1_1": "Fixed 10 Japan (Asia/Tokyo, UTC+9) solar-term cases where v1.0 compared local JST clock directly against UTC+8 lunar-javascript solar-term timestamps instead of universal UTC instants. All 100 input timestamps remain unchanged."
   },
   "counts": {
     "total": 100,
@@ -79,18 +80,18 @@
         "dayBoundaryShift": false
       },
       "expected": {
-        "yearPillar": "乙丑",
-        "monthPillar": "戊寅",
+        "yearPillar": "甲子",
+        "monthPillar": "丁丑",
         "dayPillar": "甲戌",
         "hourPillar": "丁卯",
         "dayMaster": "甲",
-        "fullChart": "乙丑 戊寅 甲戌 丁卯"
+        "fullChart": "甲子 丁丑 甲戌 丁卯"
       },
       "naiveWallClockChart": "乙丑 戊寅 甲戌 丁卯",
       "trapNote": {
-        "en": "Born 35m after exact LiChun (1985-02-04 05:11); tests Year & Month Pillar transition.",
-        "ja": "立春（1985-02-04 05:11）の35分後の出生。年柱・月柱の切り替わり判定を検証。",
-        "zhHant": "生於立春（1985-02-04 05:11）後 35 分鐘，驗證年柱與月柱交節切換。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 小寒, UTC 1985-01-05T09:35:05.000Z / CST 1985-01-05 17:35).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：小寒）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：小寒）。"
       }
     },
     {
@@ -295,18 +296,18 @@
         "dayBoundaryShift": false
       },
       "expected": {
-        "yearPillar": "辛未",
-        "monthPillar": "庚寅",
+        "yearPillar": "庚午",
+        "monthPillar": "己丑",
         "dayPillar": "乙巳",
         "hourPillar": "甲申",
         "dayMaster": "乙",
-        "fullChart": "辛未 庚寅 乙巳 甲申"
+        "fullChart": "庚午 己丑 乙巳 甲申"
       },
       "naiveWallClockChart": "辛未 庚寅 乙巳 甲申",
       "trapNote": {
-        "en": "Born 40m after exact LiChun (1991-02-04 16:08); tests Year & Month Pillar transition.",
-        "ja": "立春（1991-02-04 16:08）の40分後の出生。年柱・月柱の切り替わり判定を検証。",
-        "zhHant": "生於立春（1991-02-04 16:08）後 40 分鐘，驗證年柱與月柱交節切換。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 小寒, UTC 1991-01-05T20:28:07.000Z / CST 1991-01-06 04:28).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：小寒）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：小寒）。"
       }
     },
     {
@@ -511,18 +512,18 @@
         "dayBoundaryShift": false
       },
       "expected": {
-        "yearPillar": "丁丑",
-        "monthPillar": "壬寅",
+        "yearPillar": "丙子",
+        "monthPillar": "辛丑",
         "dayPillar": "丁丑",
         "hourPillar": "壬寅",
         "dayMaster": "丁",
-        "fullChart": "丁丑 壬寅 丁丑 壬寅"
+        "fullChart": "丙子 辛丑 丁丑 壬寅"
       },
       "naiveWallClockChart": "丁丑 壬寅 丁丑 壬寅",
       "trapNote": {
-        "en": "Born 15m after exact LiChun (1997-02-04 03:01); tests Year & Month Pillar transition.",
-        "ja": "立春（1997-02-04 03:01）の15分後の出生。年柱・月柱の切り替わり判定を検証。",
-        "zhHant": "生於立春（1997-02-04 03:01）後 15 分鐘，驗證年柱與月柱交節切換。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 小寒, UTC 1997-01-05T07:24:28.000Z / CST 1997-01-05 15:24).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：小寒）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：小寒）。"
       }
     },
     {
@@ -727,18 +728,18 @@
         "dayBoundaryShift": false
       },
       "expected": {
-        "yearPillar": "癸未",
-        "monthPillar": "甲寅",
+        "yearPillar": "壬午",
+        "monthPillar": "癸丑",
         "dayPillar": "戊申",
         "hourPillar": "己未",
         "dayMaster": "戊",
-        "fullChart": "癸未 甲寅 戊申 己未"
+        "fullChart": "壬午 癸丑 戊申 己未"
       },
       "naiveWallClockChart": "癸未 甲寅 戊申 己未",
       "trapNote": {
-        "en": "Born 30m after exact LiChun (2003-02-04 14:05); tests Year & Month Pillar transition.",
-        "ja": "立春（2003-02-04 14:05）の30分後の出生。年柱・月柱の切り替わり判定を検証。",
-        "zhHant": "生於立春（2003-02-04 14:05）後 30 分鐘，驗證年柱與月柱交節切換。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 小寒, UTC 2003-01-05T18:27:43.000Z / CST 2003-01-06 02:27).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：小寒）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：小寒）。"
       }
     },
     {
@@ -835,18 +836,18 @@
         "dayBoundaryShift": false
       },
       "expected": {
-        "yearPillar": "丙戌",
-        "monthPillar": "庚寅",
+        "yearPillar": "乙酉",
+        "monthPillar": "己丑",
         "dayPillar": "甲子",
         "hourPillar": "戊辰",
         "dayMaster": "甲",
-        "fullChart": "丙戌 庚寅 甲子 戊辰"
+        "fullChart": "乙酉 己丑 甲子 戊辰"
       },
       "naiveWallClockChart": "丙戌 庚寅 甲子 戊辰",
       "trapNote": {
-        "en": "Born 45m after exact LiChun (2006-02-04 07:27); tests Year & Month Pillar transition.",
-        "ja": "立春（2006-02-04 07:27）の45分後の出生。年柱・月柱の切り替わり判定を検証。",
-        "zhHant": "生於立春（2006-02-04 07:27）後 45 分鐘，驗證年柱與月柱交節切換。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 小寒, UTC 2006-01-05T11:46:57.000Z / CST 2006-01-05 19:46).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：小寒）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：小寒）。"
       }
     },
     {
@@ -980,17 +981,17 @@
       },
       "expected": {
         "yearPillar": "己巳",
-        "monthPillar": "戊辰",
+        "monthPillar": "丁卯",
         "dayPillar": "乙未",
         "hourPillar": "戊寅",
         "dayMaster": "乙",
-        "fullChart": "己巳 戊辰 乙未 戊寅"
+        "fullChart": "己巳 丁卯 乙未 戊寅"
       },
       "naiveWallClockChart": "己巳 戊辰 乙未 戊寅",
       "trapNote": {
-        "en": "Born 25m after exact solar term 清明 (1989-04-05 03:29); tests Month Pillar minute precision.",
-        "ja": "節気「清明」（1989-04-05 03:29）の25分後の出生。月柱の節入り判定を検証。",
-        "zhHant": "生於節氣「清明」（1989-04-05 03:29）後 25 分鐘，驗證月柱交節精度。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 惊蛰, UTC 1989-03-05T14:34:08.000Z / CST 1989-03-05 22:34).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：惊蛰）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：惊蛰）。"
       }
     },
     {
@@ -1196,17 +1197,17 @@
       },
       "expected": {
         "yearPillar": "乙亥",
-        "monthPillar": "丙戌",
+        "monthPillar": "乙酉",
         "dayPillar": "癸酉",
         "hourPillar": "癸丑",
         "dayMaster": "癸",
-        "fullChart": "乙亥 丙戌 癸酉 癸丑"
+        "fullChart": "乙亥 乙酉 癸酉 癸丑"
       },
       "naiveWallClockChart": "乙亥 丙戌 癸酉 癸丑",
       "trapNote": {
-        "en": "Born 30m after exact solar term 寒露 (1995-10-09 02:27); tests Month Pillar minute precision.",
-        "ja": "節気「寒露」（1995-10-09 02:27）の30分後の出生。月柱の節入り判定を検証。",
-        "zhHant": "生於節氣「寒露」（1995-10-09 02:27）後 30 分鐘，驗證月柱交節精度。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 白露, UTC 1995-09-08T02:48:34.000Z / CST 1995-09-08 10:48).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：白露）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：白露）。"
       }
     },
     {
@@ -1412,17 +1413,17 @@
       },
       "expected": {
         "yearPillar": "辛巳",
-        "monthPillar": "癸巳",
+        "monthPillar": "壬辰",
         "dayPillar": "戊辰",
         "hourPillar": "壬戌",
         "dayMaster": "戊",
-        "fullChart": "辛巳 癸巳 戊辰 壬戌"
+        "fullChart": "辛巳 壬辰 戊辰 壬戌"
       },
       "naiveWallClockChart": "辛巳 癸巳 戊辰 壬戌",
       "trapNote": {
-        "en": "Born 35m after exact solar term 立夏 (2001-05-05 18:44); tests Month Pillar minute precision.",
-        "ja": "節気「立夏」（2001-05-05 18:44）の35分後の出生。月柱の節入り判定を検証。",
-        "zhHant": "生於節氣「立夏」（2001-05-05 18:44）後 35 分鐘，驗證月柱交節精度。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 清明, UTC 2001-04-04T17:24:22.000Z / CST 2001-04-05 01:24).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：清明）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：清明）。"
       }
     },
     {
@@ -1520,17 +1521,17 @@
       },
       "expected": {
         "yearPillar": "甲申",
-        "monthPillar": "壬申",
+        "monthPillar": "辛未",
         "dayPillar": "戊午",
         "hourPillar": "戊午",
         "dayMaster": "戊",
-        "fullChart": "甲申 壬申 戊午 戊午"
+        "fullChart": "甲申 辛未 戊午 戊午"
       },
       "naiveWallClockChart": "甲申 壬申 戊午 戊午",
       "trapNote": {
-        "en": "Born 25m after exact solar term 立秋 (2004-08-07 12:19); tests Month Pillar minute precision.",
-        "ja": "節気「立秋」（2004-08-07 12:19）の25分後の出生。月柱の節入り判定を検証。",
-        "zhHant": "生於節氣「立秋」（2004-08-07 12:19）後 25 分鐘，驗證月柱交節精度。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 小暑, UTC 2004-07-06T18:31:16.000Z / CST 2004-07-07 02:31).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：小暑）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：小暑）。"
       }
     },
     {
@@ -1772,17 +1773,17 @@
       },
       "expected": {
         "yearPillar": "乙未",
-        "monthPillar": "壬午",
+        "monthPillar": "辛巳",
         "dayPillar": "癸丑",
         "hourPillar": "丙辰",
         "dayMaster": "癸",
-        "fullChart": "乙未 壬午 癸丑 丙辰"
+        "fullChart": "乙未 辛巳 癸丑 丙辰"
       },
       "naiveWallClockChart": "乙未 壬午 癸丑 丙辰",
       "trapNote": {
-        "en": "Born 18m after exact solar term 芒种 (2015-06-06 07:58); tests Month Pillar minute precision.",
-        "ja": "節気「芒种」（2015-06-06 07:58）の18分後の出生。月柱の節入り判定を検証。",
-        "zhHant": "生於節氣「芒种」（2015-06-06 07:58）後 18 分鐘，驗證月柱交節精度。"
+        "en": "Cross-timezone JST (UTC+9) solar-term boundary: universal UTC comparison puts this birth BEFORE the local JST transition (governing term 立夏, UTC 2015-05-05T19:52:36.000Z / CST 2015-05-06 03:52).",
+        "ja": "日本標準時（UTC+9）と天文学的節入り時刻（UTC基準）の時差境界検証ケース。厳密なUTC比較により節入り前と判定（基準節気：立夏）。",
+        "zhHant": "跨時區日本標準時（UTC+9）與天文交節時刻（UTC 基準）邊界驗證案例，依嚴格 UTC 時刻比對判定位於交節前（主導節氣：立夏）。"
       }
     },
     {

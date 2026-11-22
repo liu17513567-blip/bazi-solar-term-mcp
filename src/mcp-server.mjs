@@ -12,7 +12,7 @@ import {
 
 const SERVER_INFO = {
   name: 'bazi-solar-term-mcp',
-  version: '1.0.0',
+  version: '1.1.0',
 };
 
 const PROTOCOL_VERSION = '2024-11-05';
@@ -60,6 +60,14 @@ export const MCP_TOOLS = [
         birthDateTime: {
           type: 'string',
           description: 'Birth date/time in "YYYY-MM-DD HH:mm" or "YYYY-MM-DD".',
+        },
+        city: {
+          type: 'string',
+          description: 'Optional birthplace city name for UTC solar-term time-zone alignment (e.g., "Tokyo", "Taipei", "New York").',
+        },
+        timeZone: {
+          type: 'string',
+          description: 'Optional explicit IANA time zone (defaults to Asia/Shanghai UTC+8 when omitted).',
         },
         windowHours: {
           type: 'number',

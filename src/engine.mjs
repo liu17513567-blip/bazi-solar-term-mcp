@@ -146,12 +146,19 @@ export function getSolarTermsTable(year) {
       day: pick.getDay(),
       hour: pick.getHour(),
       minute: pick.getMinute(),
+      second: pick.getSecond(),
     };
+    // lunar-javascript returns all 24 solar-term transition instants in China Standard Time (UTC+8).
+    const utcMs =
+      Date.UTC(time.year, time.month - 1, time.day, time.hour, time.minute, time.second) -
+      8 * 3_600_000;
     return {
       name,
       isMonthBoundaryJie: name in JIE_TO_MONTH_ZHI,
       time,
+      utcMs,
       formatted: formatNaiveTime(time),
+      utcIso: new Date(utcMs).toISOString(),
     };
   });
   jieQiCache.set(year, entries);
@@ -204,18 +211,25 @@ export function normalizeBirthTime({ wallClock, timeZone, longitude, useTrueSola
   let solarLongitudeMinutes = 0;
   let solarEquationMinutes = 0;
   let standardOffset = 0;
+  let birthUtcMs = null;
 
   if (timeZone && local.hour !== undefined) {
     const naiveUtc = naiveToUtcMs(local);
     let offset = offsetMinutesAt(timeZone, naiveUtc);
     const utcMs = naiveUtc - offset * 60_000;
     offset = offsetMinutesAt(timeZone, utcMs);
+    birthUtcMs = naiveUtc - offset * 60_000;
     standardOffset = standardOffsetMinutes(timeZone, local.year);
     dstShiftMinutes = offset - standardOffset;
     if (dstShiftMinutes !== 0) {
       local = fromUtcMs(naiveUtc - dstShiftMinutes * 60_000);
       warnings.push(`Historical DST (+${dstShiftMinutes} min) was active; rolled back to standard time.`);
     }
+  } else if (local.hour !== undefined) {
+    // When no IANA timeZone is provided, fall back to UTC+8 (CST) for solar-term alignment.
+    birthUtcMs = naiveToUtcMs(local) - 8 * 3_600_000;
+  } else {
+    birthUtcMs = naiveToUtcMs({ ...local, hour: 12, minute: 0 }) - 8 * 3_600_000;
   }
 
   if (useTrueSolarTime && longitude !== undefined && local.hour !== undefined) {
@@ -245,6 +259,7 @@ export function normalizeBirthTime({ wallClock, timeZone, longitude, useTrueSola
 
   return {
     calendar: local,
+    birthUtcMs,
     applied: {
       timeZone: timeZone ?? null,
       dstShiftMinutes,
@@ -257,40 +272,24 @@ export function normalizeBirthTime({ wallClock, timeZone, longitude, useTrueSola
   };
 }
 
-function actualMoment(cal) {
-  if ((cal.hour ?? 0) < DAY_BOUNDARY_HOUR) return cal;
-  const prev = new Date(Date.UTC(cal.year, cal.month - 1, cal.day) - 86_400_000);
-  return {
-    year: prev.getUTCFullYear(),
-    month: prev.getUTCMonth() + 1,
-    day: prev.getUTCDate(),
-    hour: cal.hour,
-    minute: cal.minute,
-  };
-}
-
-function getYearPillar(cal) {
-  const m = actualMoment(cal);
-  const lichun = getSolarTermsTable(m.year).find((j) => j.name === '立春').time;
-  const afterLiChun =
-    m.month > lichun.month ||
-    (m.month === lichun.month &&
-      (m.day > lichun.day ||
-        (m.day === lichun.day && (m.hour ?? 0) * 60 + (m.minute ?? 0) >= lichun.hour * 60 + lichun.minute)));
-  const baziYear = afterLiChun ? m.year : m.year - 1;
+function getYearPillar(birthUtcMs) {
+  const utcYear = new Date(birthUtcMs).getUTCFullYear();
+  // Compare exact universal UTC instant of birth against exact astronomical LiChun UTC instant.
+  // Solar terms occur simultaneously worldwide regardless of civil time zone (JST/CST/EST/UTC).
+  const lichun = getSolarTermsTable(utcYear).find((j) => j.name === '立春');
+  const afterLiChun = birthUtcMs >= lichun.utcMs;
+  const baziYear = afterLiChun ? utcYear : utcYear - 1;
   const idx = (((baziYear - 4) % 60) + 60) % 60;
   return { gan: ganAt(idx), zhi: zhiAt(idx) };
 }
 
-function getMonthPillar(cal, yearPillar) {
-  const m = actualMoment(cal);
-  const t = naiveToUtcMs(m);
+function getMonthPillar(yearPillar, birthUtcMs) {
+  const utcYear = new Date(birthUtcMs).getUTCFullYear();
   let latest = null;
-  for (let y = m.year - 1; y <= m.year + 1; y++) {
+  for (let y = utcYear - 1; y <= utcYear + 1; y++) {
     for (const entry of getSolarTermsTable(y)) {
       if (!entry.isMonthBoundaryJie) continue;
-      const ms = naiveToUtcMs(entry.time);
-      if (ms <= t && (!latest || ms > naiveToUtcMs(latest.time))) {
+      if (entry.utcMs <= birthUtcMs && (!latest || entry.utcMs > latest.utcMs)) {
         latest = entry;
       }
     }
@@ -346,8 +345,8 @@ export function calculateBaziChart({
     useTrueSolarTime,
   });
 
-  const year = getYearPillar(normalized.calendar);
-  const monthRaw = getMonthPillar(normalized.calendar, year);
+  const year = getYearPillar(normalized.birthUtcMs);
+  const monthRaw = getMonthPillar(year, normalized.birthUtcMs);
   const day = getDayPillar(normalized.calendar);
   const hour =
     normalized.calendar.hour === undefined ? null : getHourPillar(day.gan, normalized.calendar.hour);
@@ -376,7 +375,8 @@ export function calculateBaziChart({
     warnings: normalized.warnings,
     governingSolarTerm: {
       name: monthRaw.governingSolarTerm.name,
-      transitionAt: monthRaw.governingSolarTerm.formatted,
+      transitionAtUtc8: monthRaw.governingSolarTerm.formatted,
+      transitionAtUtc: monthRaw.governingSolarTerm.utcIso,
     },
     pillars: {
       year: formatPillarObject(year),
@@ -397,18 +397,26 @@ export function calculateBaziChart({
   };
 }
 
-export function checkSolarTermBoundary({ birthDateTime, windowHours = 24 }) {
+export function checkSolarTermBoundary({ birthDateTime, city, timeZone, windowHours = 24 }) {
   const wallClock = parseDateTimeString(birthDateTime);
-  const targetMs = naiveToUtcMs({ ...wallClock, hour: wallClock.hour ?? 12, minute: wallClock.minute ?? 0 });
+  const matchedCity = city ? resolveCity(city) : null;
+  const resolvedTz = timeZone ?? matchedCity?.iana;
+  const normalized = normalizeBirthTime({
+    wallClock: { ...wallClock, hour: wallClock.hour ?? 12, minute: wallClock.minute ?? 0 },
+    timeZone: resolvedTz,
+    useTrueSolarTime: false,
+  });
+  const targetMs = normalized.birthUtcMs;
 
   const candidates = [];
   for (let y = wallClock.year - 1; y <= wallClock.year + 1; y++) {
     for (const term of getSolarTermsTable(y)) {
       if (!term.isMonthBoundaryJie) continue;
-      const diffMinutes = Math.round((targetMs - naiveToUtcMs(term.time)) / 60_000);
+      const diffMinutes = Math.round((targetMs - term.utcMs) / 60_000);
       candidates.push({
         name: term.name,
-        transitionAt: term.formatted,
+        transitionAtUtc8: term.formatted,
+        transitionAtUtc: term.utcIso,
         diffMinutes,
         absDiffHours: Number((Math.abs(diffMinutes) / 60).toFixed(2)),
       });
@@ -420,16 +428,18 @@ export function checkSolarTermBoundary({ birthDateTime, windowHours = 24 }) {
 
   return {
     birthDateTime,
+    timeZone: resolvedTz ?? 'Asia/Shanghai (default UTC+8)',
     yearSolarTerms: getSolarTermsTable(wallClock.year).map((t) => ({
       name: t.name,
       isMonthBoundaryJie: t.isMonthBoundaryJie,
-      transitionAt: t.formatted,
+      transitionAtUtc8: t.formatted,
+      transitionAtUtc: t.utcIso,
     })),
     nearestMonthBoundaryJie: nearest,
     isHighRiskBoundary,
     advisory: isHighRiskBoundary
-      ? `HIGH HALLUCINATION RISK: Birth time is within ${nearest.absDiffHours} hours of "${nearest.name}" (${nearest.transitionAt}). Never guess pillars without exact minute-level solar-term lookup.`
-      : `Nearest month-boundary solar term is "${nearest.name}" (${nearest.transitionAt}, ${nearest.absDiffHours} hours away).`,
+      ? `HIGH HALLUCINATION RISK: Birth time is within ${nearest.absDiffHours} hours of "${nearest.name}" (${nearest.transitionAtUtc} UTC / ${nearest.transitionAtUtc8} UTC+8). Never guess pillars without exact minute-level UTC solar-term lookup.`
+      : `Nearest month-boundary solar term is "${nearest.name}" (${nearest.transitionAtUtc} UTC, ${nearest.absDiffHours} hours away).`,
   };
 }
 
