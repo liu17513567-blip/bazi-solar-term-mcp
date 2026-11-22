@@ -1,0 +1,3625 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-22",
+  "source": "https://fatepartner.com",
+  "methodology": {
+    "calendarBase": "lunar-javascript (MIT) astronomical 24 solar terms + exact minute transition",
+    "yearBoundary": "Exact astronomical LiChun (立春) transition instant",
+    "monthBoundary": "Exact astronomical 12 Jie (十二节) transition instants + Wu-Hu-Dun",
+    "dayBoundary": "23:00 (Late Zi advances Day Pillar; Year/Month follow actual moment)",
+    "trueSolarTime": "Birthplace longitude offset + NOAA equation of time (enabled for true_solar_time_jp_tw)",
+    "dstPolicy": "IANA historical DST rollback via Node ICU Intl.DateTimeFormat"
+  },
+  "counts": {
+    "total": 100,
+    "byCategory": {
+      "lichun_boundary": 25,
+      "solar_term_month_boundary": 25,
+      "true_solar_time_jp_tw": 20,
+      "late_zi_day_boundary": 15,
+      "historical_dst_boundary": 15
+    }
+  },
+  "cases": [
+    {
+      "id": "BZ-001",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1984-02-04 22:33",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1984-02-04 22:33",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸亥",
+        "monthPillar": "乙丑",
+        "dayPillar": "戊辰",
+        "hourPillar": "癸亥",
+        "dayMaster": "戊",
+        "fullChart": "癸亥 乙丑 戊辰 癸亥"
+      },
+      "naiveWallClockChart": "癸亥 乙丑 戊辰 癸亥",
+      "trapNote": {
+        "en": "Born 45m before exact LiChun (1984-02-04 23:18); tests Year & Month Pillar transition.",
+        "ja": "立春（1984-02-04 23:18）の45分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1984-02-04 23:18）前 45 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-002",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1985-02-04 05:46",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1985-02-04 05:46",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙丑",
+        "monthPillar": "戊寅",
+        "dayPillar": "甲戌",
+        "hourPillar": "丁卯",
+        "dayMaster": "甲",
+        "fullChart": "乙丑 戊寅 甲戌 丁卯"
+      },
+      "naiveWallClockChart": "乙丑 戊寅 甲戌 丁卯",
+      "trapNote": {
+        "en": "Born 35m after exact LiChun (1985-02-04 05:11); tests Year & Month Pillar transition.",
+        "ja": "立春（1985-02-04 05:11）の35分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1985-02-04 05:11）後 35 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-003",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1986-02-04 09:07",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1986-02-04 09:07",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙丑",
+        "monthPillar": "己丑",
+        "dayPillar": "己卯",
+        "hourPillar": "己巳",
+        "dayMaster": "己",
+        "fullChart": "乙丑 己丑 己卯 己巳"
+      },
+      "naiveWallClockChart": "乙丑 己丑 己卯 己巳",
+      "trapNote": {
+        "en": "Born 120m before exact LiChun (1986-02-04 11:07); tests Year & Month Pillar transition.",
+        "ja": "立春（1986-02-04 11:07）の120分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1986-02-04 11:07）前 120 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-004",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "1987-02-04 16:31",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1987-02-04 16:31",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丙寅",
+        "monthPillar": "辛丑",
+        "dayPillar": "甲申",
+        "hourPillar": "壬申",
+        "dayMaster": "甲",
+        "fullChart": "丙寅 辛丑 甲申 壬申"
+      },
+      "naiveWallClockChart": "丙寅 辛丑 甲申 壬申",
+      "trapNote": {
+        "en": "Born 20m before exact LiChun (1987-02-04 16:51); tests Year & Month Pillar transition.",
+        "ja": "立春（1987-02-04 16:51）の20分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1987-02-04 16:51）前 20 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-005",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1988-02-04 23:07",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1988-02-05 23:07",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "戊辰",
+        "monthPillar": "甲寅",
+        "dayPillar": "庚寅",
+        "hourPillar": "丙子",
+        "dayMaster": "庚",
+        "fullChart": "戊辰 甲寅 庚寅 丙子"
+      },
+      "naiveWallClockChart": "丁卯 癸丑 己丑 甲子",
+      "trapNote": {
+        "en": "Born 25m after exact LiChun (1988-02-04 22:42); tests Year & Month Pillar transition.",
+        "ja": "立春（1988-02-04 22:42）の25分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1988-02-04 22:42）後 25 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-006",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1989-02-04 01:27",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1989-02-04 01:27",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊辰",
+        "monthPillar": "乙丑",
+        "dayPillar": "乙未",
+        "hourPillar": "丁丑",
+        "dayMaster": "乙",
+        "fullChart": "戊辰 乙丑 乙未 丁丑"
+      },
+      "naiveWallClockChart": "戊辰 乙丑 乙未 丁丑",
+      "trapNote": {
+        "en": "Born 180m before exact LiChun (1989-02-04 04:27); tests Year & Month Pillar transition.",
+        "ja": "立春（1989-02-04 04:27）の180分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1989-02-04 04:27）前 180 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-007",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "高雄市",
+        "nameEn": "Kaohsiung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.3014
+      },
+      "wallClock": "1990-02-04 09:44",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1990-02-04 09:44",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己巳",
+        "monthPillar": "丁丑",
+        "dayPillar": "庚子",
+        "hourPillar": "辛巳",
+        "dayMaster": "庚",
+        "fullChart": "己巳 丁丑 庚子 辛巳"
+      },
+      "naiveWallClockChart": "己巳 丁丑 庚子 辛巳",
+      "trapNote": {
+        "en": "Born 30m before exact LiChun (1990-02-04 10:14); tests Year & Month Pillar transition.",
+        "ja": "立春（1990-02-04 10:14）の30分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1990-02-04 10:14）前 30 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-008",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1991-02-04 16:48",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1991-02-04 16:48",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛未",
+        "monthPillar": "庚寅",
+        "dayPillar": "乙巳",
+        "hourPillar": "甲申",
+        "dayMaster": "乙",
+        "fullChart": "辛未 庚寅 乙巳 甲申"
+      },
+      "naiveWallClockChart": "辛未 庚寅 乙巳 甲申",
+      "trapNote": {
+        "en": "Born 40m after exact LiChun (1991-02-04 16:08); tests Year & Month Pillar transition.",
+        "ja": "立春（1991-02-04 16:08）の40分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1991-02-04 16:08）後 40 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-009",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台中市",
+        "nameEn": "Taichung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.6736
+      },
+      "wallClock": "1992-02-04 20:18",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1992-02-04 20:18",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛未",
+        "monthPillar": "辛丑",
+        "dayPillar": "庚戌",
+        "hourPillar": "丙戌",
+        "dayMaster": "庚",
+        "fullChart": "辛未 辛丑 庚戌 丙戌"
+      },
+      "naiveWallClockChart": "辛未 辛丑 庚戌 丙戌",
+      "trapNote": {
+        "en": "Born 90m before exact LiChun (1992-02-04 21:48); tests Year & Month Pillar transition.",
+        "ja": "立春（1992-02-04 21:48）の90分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1992-02-04 21:48）前 90 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-010",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "1993-02-04 03:22",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1993-02-04 03:22",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "壬申",
+        "monthPillar": "癸丑",
+        "dayPillar": "丙辰",
+        "hourPillar": "庚寅",
+        "dayMaster": "丙",
+        "fullChart": "壬申 癸丑 丙辰 庚寅"
+      },
+      "naiveWallClockChart": "壬申 癸丑 丙辰 庚寅",
+      "trapNote": {
+        "en": "Born 15m before exact LiChun (1993-02-04 03:37); tests Year & Month Pillar transition.",
+        "ja": "立春（1993-02-04 03:37）の15分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1993-02-04 03:37）前 15 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-011",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1994-02-04 10:30",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1994-02-04 10:30",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲戌",
+        "monthPillar": "丙寅",
+        "dayPillar": "辛酉",
+        "hourPillar": "癸巳",
+        "dayMaster": "辛",
+        "fullChart": "甲戌 丙寅 辛酉 癸巳"
+      },
+      "naiveWallClockChart": "甲戌 丙寅 辛酉 癸巳",
+      "trapNote": {
+        "en": "Born 60m after exact LiChun (1994-02-04 09:30); tests Year & Month Pillar transition.",
+        "ja": "立春（1994-02-04 09:30）の60分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1994-02-04 09:30）後 60 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-012",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1995-02-04 11:12",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1995-02-04 11:12",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲戌",
+        "monthPillar": "丁丑",
+        "dayPillar": "丙寅",
+        "hourPillar": "甲午",
+        "dayMaster": "丙",
+        "fullChart": "甲戌 丁丑 丙寅 甲午"
+      },
+      "naiveWallClockChart": "甲戌 丁丑 丙寅 甲午",
+      "trapNote": {
+        "en": "Born 240m before exact LiChun (1995-02-04 15:12); tests Year & Month Pillar transition.",
+        "ja": "立春（1995-02-04 15:12）の240分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1995-02-04 15:12）前 240 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-013",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1996-02-04 20:42",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1996-02-04 20:42",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙亥",
+        "monthPillar": "己丑",
+        "dayPillar": "辛未",
+        "hourPillar": "戊戌",
+        "dayMaster": "辛",
+        "fullChart": "乙亥 己丑 辛未 戊戌"
+      },
+      "naiveWallClockChart": "乙亥 己丑 辛未 戊戌",
+      "trapNote": {
+        "en": "Born 25m before exact LiChun (1996-02-04 21:07); tests Year & Month Pillar transition.",
+        "ja": "立春（1996-02-04 21:07）の25分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1996-02-04 21:07）前 25 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-014",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "福岡",
+        "nameEn": "Fukuoka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 130.4017
+      },
+      "wallClock": "1997-02-04 03:16",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1997-02-04 03:16",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丁丑",
+        "monthPillar": "壬寅",
+        "dayPillar": "丁丑",
+        "hourPillar": "壬寅",
+        "dayMaster": "丁",
+        "fullChart": "丁丑 壬寅 丁丑 壬寅"
+      },
+      "naiveWallClockChart": "丁丑 壬寅 丁丑 壬寅",
+      "trapNote": {
+        "en": "Born 15m after exact LiChun (1997-02-04 03:01); tests Year & Month Pillar transition.",
+        "ja": "立春（1997-02-04 03:01）の15分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1997-02-04 03:01）後 15 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-015",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "香港",
+        "nameEn": "Hong Kong",
+        "country": "HK",
+        "iana": "Asia/Hong_Kong",
+        "longitude": 114.1694
+      },
+      "wallClock": "1998-02-04 07:56",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1998-02-04 07:56",
+      "applied": {
+        "timeZone": "Asia/Hong_Kong",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丁丑",
+        "monthPillar": "癸丑",
+        "dayPillar": "壬午",
+        "hourPillar": "甲辰",
+        "dayMaster": "壬",
+        "fullChart": "丁丑 癸丑 壬午 甲辰"
+      },
+      "naiveWallClockChart": "丁丑 癸丑 壬午 甲辰",
+      "trapNote": {
+        "en": "Born 60m before exact LiChun (1998-02-04 08:56); tests Year & Month Pillar transition.",
+        "ja": "立春（1998-02-04 08:56）の60分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1998-02-04 08:56）前 60 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-016",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1999-02-04 14:22",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1999-02-04 14:22",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊寅",
+        "monthPillar": "乙丑",
+        "dayPillar": "丁亥",
+        "hourPillar": "丁未",
+        "dayMaster": "丁",
+        "fullChart": "戊寅 乙丑 丁亥 丁未"
+      },
+      "naiveWallClockChart": "戊寅 乙丑 丁亥 丁未",
+      "trapNote": {
+        "en": "Born 35m before exact LiChun (1999-02-04 14:57); tests Year & Month Pillar transition.",
+        "ja": "立春（1999-02-04 14:57）の35分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（1999-02-04 14:57）前 35 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-017",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2000-02-04 21:30",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2000-02-04 21:30",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "庚辰",
+        "monthPillar": "戊寅",
+        "dayPillar": "壬辰",
+        "hourPillar": "辛亥",
+        "dayMaster": "壬",
+        "fullChart": "庚辰 戊寅 壬辰 辛亥"
+      },
+      "naiveWallClockChart": "庚辰 戊寅 壬辰 辛亥",
+      "trapNote": {
+        "en": "Born 50m after exact LiChun (2000-02-04 20:40); tests Year & Month Pillar transition.",
+        "ja": "立春（2000-02-04 20:40）の50分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2000-02-04 20:40）後 50 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-018",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "札幌",
+        "nameEn": "Sapporo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 141.3464
+      },
+      "wallClock": "2001-02-03 23:58",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2001-02-04 23:58",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "庚辰",
+        "monthPillar": "己丑",
+        "dayPillar": "戊戌",
+        "hourPillar": "壬子",
+        "dayMaster": "戊",
+        "fullChart": "庚辰 己丑 戊戌 壬子"
+      },
+      "naiveWallClockChart": "庚辰 己丑 丁酉 庚子",
+      "trapNote": {
+        "en": "Born 150m before exact LiChun (2001-02-04 02:28); tests Year & Month Pillar transition.",
+        "ja": "立春（2001-02-04 02:28）の150分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2001-02-04 02:28）前 150 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-019",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2002-02-04 08:04",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2002-02-04 08:04",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛巳",
+        "monthPillar": "辛丑",
+        "dayPillar": "癸卯",
+        "hourPillar": "丙辰",
+        "dayMaster": "癸",
+        "fullChart": "辛巳 辛丑 癸卯 丙辰"
+      },
+      "naiveWallClockChart": "辛巳 辛丑 癸卯 丙辰",
+      "trapNote": {
+        "en": "Born 20m before exact LiChun (2002-02-04 08:24); tests Year & Month Pillar transition.",
+        "ja": "立春（2002-02-04 08:24）の20分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2002-02-04 08:24）前 20 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-020",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "2003-02-04 14:35",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2003-02-04 14:35",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸未",
+        "monthPillar": "甲寅",
+        "dayPillar": "戊申",
+        "hourPillar": "己未",
+        "dayMaster": "戊",
+        "fullChart": "癸未 甲寅 戊申 己未"
+      },
+      "naiveWallClockChart": "癸未 甲寅 戊申 己未",
+      "trapNote": {
+        "en": "Born 30m after exact LiChun (2003-02-04 14:05); tests Year & Month Pillar transition.",
+        "ja": "立春（2003-02-04 14:05）の30分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2003-02-04 14:05）後 30 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-021",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "新加坡",
+        "nameEn": "Singapore",
+        "country": "SG",
+        "iana": "Asia/Singapore",
+        "longitude": 103.8198
+      },
+      "wallClock": "2004-02-04 18:41",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2004-02-04 18:41",
+      "applied": {
+        "timeZone": "Asia/Singapore",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸未",
+        "monthPillar": "乙丑",
+        "dayPillar": "癸丑",
+        "hourPillar": "辛酉",
+        "dayMaster": "癸",
+        "fullChart": "癸未 乙丑 癸丑 辛酉"
+      },
+      "naiveWallClockChart": "癸未 乙丑 癸丑 辛酉",
+      "trapNote": {
+        "en": "Born 75m before exact LiChun (2004-02-04 19:56); tests Year & Month Pillar transition.",
+        "ja": "立春（2004-02-04 19:56）の75分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2004-02-04 19:56）前 75 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-022",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2005-02-04 01:25",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2005-02-04 01:25",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲申",
+        "monthPillar": "丁丑",
+        "dayPillar": "己未",
+        "hourPillar": "乙丑",
+        "dayMaster": "己",
+        "fullChart": "甲申 丁丑 己未 乙丑"
+      },
+      "naiveWallClockChart": "甲申 丁丑 己未 乙丑",
+      "trapNote": {
+        "en": "Born 18m before exact LiChun (2005-02-04 01:43); tests Year & Month Pillar transition.",
+        "ja": "立春（2005-02-04 01:43）の18分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2005-02-04 01:43）前 18 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-023",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "2006-02-04 08:12",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2006-02-04 08:12",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丙戌",
+        "monthPillar": "庚寅",
+        "dayPillar": "甲子",
+        "hourPillar": "戊辰",
+        "dayMaster": "甲",
+        "fullChart": "丙戌 庚寅 甲子 戊辰"
+      },
+      "naiveWallClockChart": "丙戌 庚寅 甲子 戊辰",
+      "trapNote": {
+        "en": "Born 45m after exact LiChun (2006-02-04 07:27); tests Year & Month Pillar transition.",
+        "ja": "立春（2006-02-04 07:27）の45分後の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2006-02-04 07:27）後 45 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-024",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "2010-02-04 06:07",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2010-02-04 06:07",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己丑",
+        "monthPillar": "丁丑",
+        "dayPillar": "乙酉",
+        "hourPillar": "己卯",
+        "dayMaster": "乙",
+        "fullChart": "己丑 丁丑 乙酉 己卯"
+      },
+      "naiveWallClockChart": "己丑 丁丑 乙酉 己卯",
+      "trapNote": {
+        "en": "Born 40m before exact LiChun (2010-02-04 06:47); tests Year & Month Pillar transition.",
+        "ja": "立春（2010-02-04 06:47）の40分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2010-02-04 06:47）前 40 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-025",
+      "category": "lichun_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2020-02-04 16:38",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2020-02-04 16:38",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己亥",
+        "monthPillar": "丁丑",
+        "dayPillar": "丁丑",
+        "hourPillar": "戊申",
+        "dayMaster": "丁",
+        "fullChart": "己亥 丁丑 丁丑 戊申"
+      },
+      "naiveWallClockChart": "己亥 丁丑 丁丑 戊申",
+      "trapNote": {
+        "en": "Born 25m before exact LiChun (2020-02-04 17:03); tests Year & Month Pillar transition.",
+        "ja": "立春（2020-02-04 17:03）の25分前の出生。年柱・月柱の切り替わり判定を検証。",
+        "zhHant": "生於立春（2020-02-04 17:03）前 25 分鐘，驗證年柱與月柱交節切換。"
+      }
+    },
+    {
+      "id": "BZ-026",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1988-03-05 16:11",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1988-03-05 16:11",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊辰",
+        "monthPillar": "甲寅",
+        "dayPillar": "己未",
+        "hourPillar": "壬申",
+        "dayMaster": "己",
+        "fullChart": "戊辰 甲寅 己未 壬申"
+      },
+      "naiveWallClockChart": "戊辰 甲寅 己未 壬申",
+      "trapNote": {
+        "en": "Born 35m before exact solar term 惊蛰 (1988-03-05 16:46); tests Month Pillar minute precision.",
+        "ja": "節気「惊蛰」（1988-03-05 16:46）の35分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「惊蛰」（1988-03-05 16:46）前 35 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-027",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1989-04-05 03:54",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1989-04-05 03:54",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己巳",
+        "monthPillar": "戊辰",
+        "dayPillar": "乙未",
+        "hourPillar": "戊寅",
+        "dayMaster": "乙",
+        "fullChart": "己巳 戊辰 乙未 戊寅"
+      },
+      "naiveWallClockChart": "己巳 戊辰 乙未 戊寅",
+      "trapNote": {
+        "en": "Born 25m after exact solar term 清明 (1989-04-05 03:29); tests Month Pillar minute precision.",
+        "ja": "節気「清明」（1989-04-05 03:29）の25分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「清明」（1989-04-05 03:29）後 25 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-028",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1990-05-06 01:45",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1990-05-06 01:45",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "庚午",
+        "monthPillar": "庚辰",
+        "dayPillar": "辛未",
+        "hourPillar": "己丑",
+        "dayMaster": "辛",
+        "fullChart": "庚午 庚辰 辛未 己丑"
+      },
+      "naiveWallClockChart": "庚午 庚辰 辛未 己丑",
+      "trapNote": {
+        "en": "Born 50m before exact solar term 立夏 (1990-05-06 02:35); tests Month Pillar minute precision.",
+        "ja": "節気「立夏」（1990-05-06 02:35）の50分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「立夏」（1990-05-06 02:35）前 50 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-029",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "1991-06-06 12:18",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1991-06-06 12:18",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛未",
+        "monthPillar": "癸巳",
+        "dayPillar": "丁未",
+        "hourPillar": "丙午",
+        "dayMaster": "丁",
+        "fullChart": "辛未 癸巳 丁未 丙午"
+      },
+      "naiveWallClockChart": "辛未 癸巳 丁未 丙午",
+      "trapNote": {
+        "en": "Born 20m before exact solar term 芒种 (1991-06-06 12:38); tests Month Pillar minute precision.",
+        "ja": "節気「芒种」（1991-06-06 12:38）の20分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「芒种」（1991-06-06 12:38）前 20 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-030",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1992-07-07 05:20",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1992-07-07 05:20",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "壬申",
+        "monthPillar": "丁未",
+        "dayPillar": "甲申",
+        "hourPillar": "丁卯",
+        "dayMaster": "甲",
+        "fullChart": "壬申 丁未 甲申 丁卯"
+      },
+      "naiveWallClockChart": "壬申 丁未 甲申 丁卯",
+      "trapNote": {
+        "en": "Born 40m after exact solar term 小暑 (1992-07-07 04:40); tests Month Pillar minute precision.",
+        "ja": "節気「小暑」（1992-07-07 04:40）の40分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「小暑」（1992-07-07 04:40）後 40 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-031",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1993-08-07 18:47",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1993-08-07 18:47",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸酉",
+        "monthPillar": "己未",
+        "dayPillar": "庚申",
+        "hourPillar": "乙酉",
+        "dayMaster": "庚",
+        "fullChart": "癸酉 己未 庚申 乙酉"
+      },
+      "naiveWallClockChart": "癸酉 己未 庚申 乙酉",
+      "trapNote": {
+        "en": "Born 90m before exact solar term 立秋 (1993-08-07 20:17); tests Month Pillar minute precision.",
+        "ja": "節気「立秋」（1993-08-07 20:17）の90分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「立秋」（1993-08-07 20:17）前 90 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-032",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台中市",
+        "nameEn": "Taichung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.6736
+      },
+      "wallClock": "1994-09-08 04:30",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1994-09-08 04:30",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲戌",
+        "monthPillar": "壬申",
+        "dayPillar": "丁酉",
+        "hourPillar": "壬寅",
+        "dayMaster": "丁",
+        "fullChart": "甲戌 壬申 丁酉 壬寅"
+      },
+      "naiveWallClockChart": "甲戌 壬申 丁酉 壬寅",
+      "trapNote": {
+        "en": "Born 25m before exact solar term 白露 (1994-09-08 04:55); tests Month Pillar minute precision.",
+        "ja": "節気「白露」（1994-09-08 04:55）の25分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「白露」（1994-09-08 04:55）前 25 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-033",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1995-10-09 02:57",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1995-10-09 02:57",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙亥",
+        "monthPillar": "丙戌",
+        "dayPillar": "癸酉",
+        "hourPillar": "癸丑",
+        "dayMaster": "癸",
+        "fullChart": "乙亥 丙戌 癸酉 癸丑"
+      },
+      "naiveWallClockChart": "乙亥 丙戌 癸酉 癸丑",
+      "trapNote": {
+        "en": "Born 30m after exact solar term 寒露 (1995-10-09 02:27); tests Month Pillar minute precision.",
+        "ja": "節気「寒露」（1995-10-09 02:27）の30分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「寒露」（1995-10-09 02:27）後 30 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-034",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "高雄市",
+        "nameEn": "Kaohsiung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.3014
+      },
+      "wallClock": "1996-11-07 10:41",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1996-11-07 10:41",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丙子",
+        "monthPillar": "戊戌",
+        "dayPillar": "戊申",
+        "hourPillar": "丁巳",
+        "dayMaster": "戊",
+        "fullChart": "丙子 戊戌 戊申 丁巳"
+      },
+      "naiveWallClockChart": "丙子 戊戌 戊申 丁巳",
+      "trapNote": {
+        "en": "Born 45m before exact solar term 立冬 (1996-11-07 11:26); tests Month Pillar minute precision.",
+        "ja": "節気「立冬」（1996-11-07 11:26）の45分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「立冬」（1996-11-07 11:26）前 45 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-035",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "京都",
+        "nameEn": "Kyoto",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.7681
+      },
+      "wallClock": "1997-12-07 09:49",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1997-12-07 09:49",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丁丑",
+        "monthPillar": "辛亥",
+        "dayPillar": "癸未",
+        "hourPillar": "丁巳",
+        "dayMaster": "癸",
+        "fullChart": "丁丑 辛亥 癸未 丁巳"
+      },
+      "naiveWallClockChart": "丁丑 辛亥 癸未 丁巳",
+      "trapNote": {
+        "en": "Born 15m before exact solar term 大雪 (1997-12-07 10:04); tests Month Pillar minute precision.",
+        "ja": "節気「大雪」（1997-12-07 10:04）の15分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「大雪」（1997-12-07 10:04）前 15 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-036",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1998-01-05 21:38",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1998-01-05 21:38",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丁丑",
+        "monthPillar": "癸丑",
+        "dayPillar": "壬子",
+        "hourPillar": "辛亥",
+        "dayMaster": "壬",
+        "fullChart": "丁丑 癸丑 壬子 辛亥"
+      },
+      "naiveWallClockChart": "丁丑 癸丑 壬子 辛亥",
+      "trapNote": {
+        "en": "Born 20m after exact solar term 小寒 (1998-01-05 21:18); tests Month Pillar minute precision.",
+        "ja": "節気「小寒」（1998-01-05 21:18）の20分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「小寒」（1998-01-05 21:18）後 20 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-037",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "福岡",
+        "nameEn": "Fukuoka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 130.4017
+      },
+      "wallClock": "1999-03-06 06:57",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1999-03-06 06:57",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己卯",
+        "monthPillar": "丙寅",
+        "dayPillar": "丁巳",
+        "hourPillar": "癸卯",
+        "dayMaster": "丁",
+        "fullChart": "己卯 丙寅 丁巳 癸卯"
+      },
+      "naiveWallClockChart": "己卯 丙寅 丁巳 癸卯",
+      "trapNote": {
+        "en": "Born 120m before exact solar term 惊蛰 (1999-03-06 08:57); tests Month Pillar minute precision.",
+        "ja": "節気「惊蛰」（1999-03-06 08:57）の120分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「惊蛰」（1999-03-06 08:57）前 120 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-038",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2000-04-04 19:01",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2000-04-04 19:01",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "庚辰",
+        "monthPillar": "己卯",
+        "dayPillar": "壬辰",
+        "hourPillar": "庚戌",
+        "dayMaster": "壬",
+        "fullChart": "庚辰 己卯 壬辰 庚戌"
+      },
+      "naiveWallClockChart": "庚辰 己卯 壬辰 庚戌",
+      "trapNote": {
+        "en": "Born 30m before exact solar term 清明 (2000-04-04 19:31); tests Month Pillar minute precision.",
+        "ja": "節気「清明」（2000-04-04 19:31）の30分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「清明」（2000-04-04 19:31）前 30 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-039",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "2001-05-05 19:19",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2001-05-05 19:19",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛巳",
+        "monthPillar": "癸巳",
+        "dayPillar": "戊辰",
+        "hourPillar": "壬戌",
+        "dayMaster": "戊",
+        "fullChart": "辛巳 癸巳 戊辰 壬戌"
+      },
+      "naiveWallClockChart": "辛巳 癸巳 戊辰 壬戌",
+      "trapNote": {
+        "en": "Born 35m after exact solar term 立夏 (2001-05-05 18:44); tests Month Pillar minute precision.",
+        "ja": "節気「立夏」（2001-05-05 18:44）の35分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「立夏」（2001-05-05 18:44）後 35 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-040",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "香港",
+        "nameEn": "Hong Kong",
+        "country": "HK",
+        "iana": "Asia/Hong_Kong",
+        "longitude": 114.1694
+      },
+      "wallClock": "2002-06-06 03:44",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2002-06-06 03:44",
+      "applied": {
+        "timeZone": "Asia/Hong_Kong",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "壬午",
+        "monthPillar": "乙巳",
+        "dayPillar": "乙巳",
+        "hourPillar": "戊寅",
+        "dayMaster": "乙",
+        "fullChart": "壬午 乙巳 乙巳 戊寅"
+      },
+      "naiveWallClockChart": "壬午 乙巳 乙巳 戊寅",
+      "trapNote": {
+        "en": "Born 60m before exact solar term 芒种 (2002-06-06 04:44); tests Month Pillar minute precision.",
+        "ja": "節気「芒种」（2002-06-06 04:44）の60分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「芒种」（2002-06-06 04:44）前 60 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-041",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2003-07-07 20:15",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2003-07-07 20:15",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸未",
+        "monthPillar": "戊午",
+        "dayPillar": "辛巳",
+        "hourPillar": "戊戌",
+        "dayMaster": "辛",
+        "fullChart": "癸未 戊午 辛巳 戊戌"
+      },
+      "naiveWallClockChart": "癸未 戊午 辛巳 戊戌",
+      "trapNote": {
+        "en": "Born 20m before exact solar term 小暑 (2003-07-07 20:35); tests Month Pillar minute precision.",
+        "ja": "節気「小暑」（2003-07-07 20:35）の20分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「小暑」（2003-07-07 20:35）前 20 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-042",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "2004-08-07 12:44",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2004-08-07 12:44",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲申",
+        "monthPillar": "壬申",
+        "dayPillar": "戊午",
+        "hourPillar": "戊午",
+        "dayMaster": "戊",
+        "fullChart": "甲申 壬申 戊午 戊午"
+      },
+      "naiveWallClockChart": "甲申 壬申 戊午 戊午",
+      "trapNote": {
+        "en": "Born 25m after exact solar term 立秋 (2004-08-07 12:19); tests Month Pillar minute precision.",
+        "ja": "節気「立秋」（2004-08-07 12:19）の25分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「立秋」（2004-08-07 12:19）後 25 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-043",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2005-09-07 20:16",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2005-09-07 20:16",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙酉",
+        "monthPillar": "甲申",
+        "dayPillar": "甲午",
+        "hourPillar": "甲戌",
+        "dayMaster": "甲",
+        "fullChart": "乙酉 甲申 甲午 甲戌"
+      },
+      "naiveWallClockChart": "乙酉 甲申 甲午 甲戌",
+      "trapNote": {
+        "en": "Born 40m before exact solar term 白露 (2005-09-07 20:56); tests Month Pillar minute precision.",
+        "ja": "節気「白露」（2005-09-07 20:56）の40分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「白露」（2005-09-07 20:56）前 40 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-044",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "2006-10-08 18:03",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2006-10-08 18:03",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丙戌",
+        "monthPillar": "丁酉",
+        "dayPillar": "庚午",
+        "hourPillar": "乙酉",
+        "dayMaster": "庚",
+        "fullChart": "丙戌 丁酉 庚午 乙酉"
+      },
+      "naiveWallClockChart": "丙戌 丁酉 庚午 乙酉",
+      "trapNote": {
+        "en": "Born 18m before exact solar term 寒露 (2006-10-08 18:21); tests Month Pillar minute precision.",
+        "ja": "節気「寒露」（2006-10-08 18:21）の18分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「寒露」（2006-10-08 18:21）前 18 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-045",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "新加坡",
+        "nameEn": "Singapore",
+        "country": "SG",
+        "iana": "Asia/Singapore",
+        "longitude": 103.8198
+      },
+      "wallClock": "2007-11-08 04:09",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2007-11-08 04:09",
+      "applied": {
+        "timeZone": "Asia/Singapore",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丁亥",
+        "monthPillar": "辛亥",
+        "dayPillar": "丙午",
+        "hourPillar": "庚寅",
+        "dayMaster": "丙",
+        "fullChart": "丁亥 辛亥 丙午 庚寅"
+      },
+      "naiveWallClockChart": "丁亥 辛亥 丙午 庚寅",
+      "trapNote": {
+        "en": "Born 45m after exact solar term 立冬 (2007-11-08 03:24); tests Month Pillar minute precision.",
+        "ja": "節気「立冬」（2007-11-08 03:24）の45分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「立冬」（2007-11-08 03:24）後 45 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-046",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2008-12-07 01:07",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2008-12-07 01:07",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊子",
+        "monthPillar": "癸亥",
+        "dayPillar": "辛巳",
+        "hourPillar": "己丑",
+        "dayMaster": "辛",
+        "fullChart": "戊子 癸亥 辛巳 己丑"
+      },
+      "naiveWallClockChart": "戊子 癸亥 辛巳 己丑",
+      "trapNote": {
+        "en": "Born 55m before exact solar term 大雪 (2008-12-07 02:02); tests Month Pillar minute precision.",
+        "ja": "節気「大雪」（2008-12-07 02:02）の55分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「大雪」（2008-12-07 02:02）前 55 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-047",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "2009-01-05 12:44",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2009-01-05 12:44",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊子",
+        "monthPillar": "甲子",
+        "dayPillar": "庚戌",
+        "hourPillar": "壬午",
+        "dayMaster": "庚",
+        "fullChart": "戊子 甲子 庚戌 壬午"
+      },
+      "naiveWallClockChart": "戊子 甲子 庚戌 壬午",
+      "trapNote": {
+        "en": "Born 30m before exact solar term 小寒 (2009-01-05 13:14); tests Month Pillar minute precision.",
+        "ja": "節気「小寒」（2009-01-05 13:14）の30分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「小寒」（2009-01-05 13:14）前 30 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-048",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2012-09-07 13:07",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2012-09-07 13:07",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "壬辰",
+        "monthPillar": "戊申",
+        "dayPillar": "辛未",
+        "hourPillar": "乙未",
+        "dayMaster": "辛",
+        "fullChart": "壬辰 戊申 辛未 乙未"
+      },
+      "naiveWallClockChart": "壬辰 戊申 辛未 乙未",
+      "trapNote": {
+        "en": "Born 22m before exact solar term 白露 (2012-09-07 13:29); tests Month Pillar minute precision.",
+        "ja": "節気「白露」（2012-09-07 13:29）の22分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「白露」（2012-09-07 13:29）前 22 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-049",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "札幌",
+        "nameEn": "Sapporo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 141.3464
+      },
+      "wallClock": "2015-06-06 08:16",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2015-06-06 08:16",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙未",
+        "monthPillar": "壬午",
+        "dayPillar": "癸丑",
+        "hourPillar": "丙辰",
+        "dayMaster": "癸",
+        "fullChart": "乙未 壬午 癸丑 丙辰"
+      },
+      "naiveWallClockChart": "乙未 壬午 癸丑 丙辰",
+      "trapNote": {
+        "en": "Born 18m after exact solar term 芒种 (2015-06-06 07:58); tests Month Pillar minute precision.",
+        "ja": "節気「芒种」（2015-06-06 07:58）の18分後の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「芒种」（2015-06-06 07:58）後 18 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-050",
+      "category": "solar_term_month_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2022-04-05 02:52",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2022-04-05 02:52",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "壬寅",
+        "monthPillar": "癸卯",
+        "dayPillar": "戊子",
+        "hourPillar": "癸丑",
+        "dayMaster": "戊",
+        "fullChart": "壬寅 癸卯 戊子 癸丑"
+      },
+      "naiveWallClockChart": "壬寅 癸卯 戊子 癸丑",
+      "trapNote": {
+        "en": "Born 28m before exact solar term 清明 (2022-04-05 03:20); tests Month Pillar minute precision.",
+        "ja": "節気「清明」（2022-04-05 03:20）の28分前の出生。月柱の節入り判定を検証。",
+        "zhHant": "生於節氣「清明」（2022-04-05 03:20）前 28 分鐘，驗證月柱交節精度。"
+      }
+    },
+    {
+      "id": "BZ-051",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1992-11-03 00:35",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1992-11-03 01:10",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 35.1,
+        "solarLongitudeMinutes": 18.8,
+        "solarEquationMinutes": 16.3,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "壬申",
+        "monthPillar": "庚戌",
+        "dayPillar": "癸未",
+        "hourPillar": "癸丑",
+        "dayMaster": "癸",
+        "fullChart": "壬申 庚戌 癸未 癸丑"
+      },
+      "naiveWallClockChart": "壬申 庚戌 癸未 壬子",
+      "trapNote": {
+        "en": "True Solar Time in Tokyo shifts clock by +35.1 min (1992-11-03 00:35 -> 1992-11-03 01:10), flipping the pillar.",
+        "ja": "東京の真太陽時補正（+35.1分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "東京真太陽時校正 +35.1 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-052",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1995-10-25 12:38",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1995-10-25 13:13",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 35,
+        "solarLongitudeMinutes": 18.8,
+        "solarEquationMinutes": 16.3,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙亥",
+        "monthPillar": "丙戌",
+        "dayPillar": "己丑",
+        "hourPillar": "辛未",
+        "dayMaster": "己",
+        "fullChart": "乙亥 丙戌 己丑 辛未"
+      },
+      "naiveWallClockChart": "乙亥 丙戌 己丑 庚午",
+      "trapNote": {
+        "en": "True Solar Time in Tokyo shifts clock by +35 min (1995-10-25 12:38 -> 1995-10-25 13:13), flipping the pillar.",
+        "ja": "東京の真太陽時補正（+35分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "東京真太陽時校正 +35 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-053",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1998-11-10 22:35",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1998-11-11 23:09",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 34.4,
+        "solarLongitudeMinutes": 18.8,
+        "solarEquationMinutes": 15.6,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "戊寅",
+        "monthPillar": "癸亥",
+        "dayPillar": "壬戌",
+        "hourPillar": "庚子",
+        "dayMaster": "壬",
+        "fullChart": "戊寅 癸亥 壬戌 庚子"
+      },
+      "naiveWallClockChart": "戊寅 癸亥 辛酉 己亥",
+      "trapNote": {
+        "en": "True Solar Time in Tokyo shifts clock by +34.4 min (1998-11-10 22:35 -> 1998-11-11 23:09), flipping the pillar.",
+        "ja": "東京の真太陽時補正（+34.4分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "東京真太陽時校正 +34.4 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-054",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "札幌",
+        "nameEn": "Sapporo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 141.3464
+      },
+      "wallClock": "1994-11-02 10:30",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1994-11-02 11:11",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 41.8,
+        "solarLongitudeMinutes": 25.4,
+        "solarEquationMinutes": 16.4,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲戌",
+        "monthPillar": "甲戌",
+        "dayPillar": "壬辰",
+        "hourPillar": "丙午",
+        "dayMaster": "壬",
+        "fullChart": "甲戌 甲戌 壬辰 丙午"
+      },
+      "naiveWallClockChart": "甲戌 甲戌 壬辰 乙巳",
+      "trapNote": {
+        "en": "True Solar Time in Sapporo shifts clock by +41.8 min (1994-11-02 10:30 -> 1994-11-02 11:11), flipping the pillar.",
+        "ja": "札幌の真太陽時補正（+41.8分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "札幌真太陽時校正 +41.8 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-055",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "札幌",
+        "nameEn": "Sapporo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 141.3464
+      },
+      "wallClock": "2001-05-15 18:40",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "2001-05-15 19:09",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 29.1,
+        "solarLongitudeMinutes": 25.4,
+        "solarEquationMinutes": 3.8,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛巳",
+        "monthPillar": "癸巳",
+        "dayPillar": "戊寅",
+        "hourPillar": "壬戌",
+        "dayMaster": "戊",
+        "fullChart": "辛巳 癸巳 戊寅 壬戌"
+      },
+      "naiveWallClockChart": "辛巳 癸巳 戊寅 辛酉",
+      "trapNote": {
+        "en": "True Solar Time in Sapporo shifts clock by +29.1 min (2001-05-15 18:40 -> 2001-05-15 19:09), flipping the pillar.",
+        "ja": "札幌の真太陽時補正（+29.1分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "札幌真太陽時校正 +29.1 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-056",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "福岡",
+        "nameEn": "Fukuoka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 130.4017
+      },
+      "wallClock": "1993-02-12 01:15",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1993-02-12 00:42",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -33,
+        "solarLongitudeMinutes": -18.4,
+        "solarEquationMinutes": -14.6,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸酉",
+        "monthPillar": "甲寅",
+        "dayPillar": "甲子",
+        "hourPillar": "甲子",
+        "dayMaster": "甲",
+        "fullChart": "癸酉 甲寅 甲子 甲子"
+      },
+      "naiveWallClockChart": "癸酉 甲寅 甲子 乙丑",
+      "trapNote": {
+        "en": "True Solar Time in Fukuoka shifts clock by -33 min (1993-02-12 01:15 -> 1993-02-12 00:42), flipping the pillar.",
+        "ja": "福岡の真太陽時補正（-33分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "福岡真太陽時校正 -33 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-057",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "福岡",
+        "nameEn": "Fukuoka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 130.4017
+      },
+      "wallClock": "1999-02-18 09:20",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1999-02-18 08:47",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -32.8,
+        "solarLongitudeMinutes": -18.4,
+        "solarEquationMinutes": -14.4,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己卯",
+        "monthPillar": "丙寅",
+        "dayPillar": "辛丑",
+        "hourPillar": "壬辰",
+        "dayMaster": "辛",
+        "fullChart": "己卯 丙寅 辛丑 壬辰"
+      },
+      "naiveWallClockChart": "己卯 丙寅 辛丑 癸巳",
+      "trapNote": {
+        "en": "True Solar Time in Fukuoka shifts clock by -32.8 min (1999-02-18 09:20 -> 1999-02-18 08:47), flipping the pillar.",
+        "ja": "福岡の真太陽時補正（-32.8分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "福岡真太陽時校正 -32.8 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-058",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "福岡",
+        "nameEn": "Fukuoka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 130.4017
+      },
+      "wallClock": "2004-02-10 23:15",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "2004-02-10 22:42",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -32.9,
+        "solarLongitudeMinutes": -18.4,
+        "solarEquationMinutes": -14.5,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲申",
+        "monthPillar": "丙寅",
+        "dayPillar": "己未",
+        "hourPillar": "乙亥",
+        "dayMaster": "己",
+        "fullChart": "甲申 丙寅 己未 乙亥"
+      },
+      "naiveWallClockChart": "甲申 丙寅 己未 甲子",
+      "trapNote": {
+        "en": "True Solar Time in Fukuoka shifts clock by -32.9 min (2004-02-10 23:15 -> 2004-02-10 22:42), flipping the pillar.",
+        "ja": "福岡の真太陽時補正（-32.9分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "福岡真太陽時校正 -32.9 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-059",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "1996-11-04 06:50",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1996-11-04 07:08",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 18.2,
+        "solarLongitudeMinutes": 2,
+        "solarEquationMinutes": 16.2,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丙子",
+        "monthPillar": "戊戌",
+        "dayPillar": "乙巳",
+        "hourPillar": "庚辰",
+        "dayMaster": "乙",
+        "fullChart": "丙子 戊戌 乙巳 庚辰"
+      },
+      "naiveWallClockChart": "丙子 戊戌 乙巳 己卯",
+      "trapNote": {
+        "en": "True Solar Time in Osaka shifts clock by +18.2 min (1996-11-04 06:50 -> 1996-11-04 07:08), flipping the pillar.",
+        "ja": "大阪の真太陽時補正（+18.2分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "大阪真太陽時校正 +18.2 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-060",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "2002-02-14 13:05",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "2002-02-14 12:52",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -12.6,
+        "solarLongitudeMinutes": 2,
+        "solarEquationMinutes": -14.6,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "壬午",
+        "monthPillar": "壬寅",
+        "dayPillar": "癸丑",
+        "hourPillar": "戊午",
+        "dayMaster": "癸",
+        "fullChart": "壬午 壬寅 癸丑 戊午"
+      },
+      "naiveWallClockChart": "壬午 壬寅 癸丑 己未",
+      "trapNote": {
+        "en": "True Solar Time in Osaka shifts clock by -12.6 min (2002-02-14 13:05 -> 2002-02-14 12:52), flipping the pillar.",
+        "ja": "大阪の真太陽時補正（-12.6分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "大阪真太陽時校正 -12.6 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-061",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1991-11-05 04:45",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1991-11-05 05:07",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 22.5,
+        "solarLongitudeMinutes": 6.3,
+        "solarEquationMinutes": 16.2,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛未",
+        "monthPillar": "戊戌",
+        "dayPillar": "己卯",
+        "hourPillar": "丁卯",
+        "dayMaster": "己",
+        "fullChart": "辛未 戊戌 己卯 丁卯"
+      },
+      "naiveWallClockChart": "辛未 戊戌 己卯 丙寅",
+      "trapNote": {
+        "en": "True Solar Time in Taipei shifts clock by +22.5 min (1991-11-05 04:45 -> 1991-11-05 05:07), flipping the pillar.",
+        "ja": "台北市の真太陽時補正（+22.5分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "台北市真太陽時校正 +22.5 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-062",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1997-11-01 22:45",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1997-11-02 23:07",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 22.7,
+        "solarLongitudeMinutes": 6.3,
+        "solarEquationMinutes": 16.4,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "丁丑",
+        "monthPillar": "庚戌",
+        "dayPillar": "戊申",
+        "hourPillar": "壬子",
+        "dayMaster": "戊",
+        "fullChart": "丁丑 庚戌 戊申 壬子"
+      },
+      "naiveWallClockChart": "丁丑 庚戌 丁未 辛亥",
+      "trapNote": {
+        "en": "True Solar Time in Taipei shifts clock by +22.7 min (1997-11-01 22:45 -> 1997-11-02 23:07), flipping the pillar.",
+        "ja": "台北市の真太陽時補正（+22.7分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "台北市真太陽時校正 +22.7 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-063",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "台中市",
+        "nameEn": "Taichung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.6736
+      },
+      "wallClock": "1993-11-08 14:48",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1993-11-08 15:06",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 18.6,
+        "solarLongitudeMinutes": 2.7,
+        "solarEquationMinutes": 15.9,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸酉",
+        "monthPillar": "癸亥",
+        "dayPillar": "癸巳",
+        "hourPillar": "庚申",
+        "dayMaster": "癸",
+        "fullChart": "癸酉 癸亥 癸巳 庚申"
+      },
+      "naiveWallClockChart": "癸酉 癸亥 癸巳 己未",
+      "trapNote": {
+        "en": "True Solar Time in Taichung shifts clock by +18.6 min (1993-11-08 14:48 -> 1993-11-08 15:06), flipping the pillar.",
+        "ja": "台中市の真太陽時補正（+18.6分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "台中市真太陽時校正 +18.6 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-064",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "高雄市",
+        "nameEn": "Kaohsiung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.3014
+      },
+      "wallClock": "2000-02-15 07:08",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "2000-02-15 06:54",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -13.4,
+        "solarLongitudeMinutes": 1.2,
+        "solarEquationMinutes": -14.6,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "庚辰",
+        "monthPillar": "戊寅",
+        "dayPillar": "癸卯",
+        "hourPillar": "乙卯",
+        "dayMaster": "癸",
+        "fullChart": "庚辰 戊寅 癸卯 乙卯"
+      },
+      "naiveWallClockChart": "庚辰 戊寅 癸卯 丙辰",
+      "trapNote": {
+        "en": "True Solar Time in Kaohsiung shifts clock by -13.4 min (2000-02-15 07:08 -> 2000-02-15 06:54), flipping the pillar.",
+        "ja": "高雄市の真太陽時補正（-13.4分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "高雄市真太陽時校正 -13.4 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-065",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "香港",
+        "nameEn": "Hong Kong",
+        "country": "HK",
+        "iana": "Asia/Hong_Kong",
+        "longitude": 114.1694
+      },
+      "wallClock": "1994-02-16 11:25",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1994-02-16 10:47",
+      "applied": {
+        "timeZone": "Asia/Hong_Kong",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -37.9,
+        "solarLongitudeMinutes": -23.3,
+        "solarEquationMinutes": -14.5,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲戌",
+        "monthPillar": "丙寅",
+        "dayPillar": "癸酉",
+        "hourPillar": "丁巳",
+        "dayMaster": "癸",
+        "fullChart": "甲戌 丙寅 癸酉 丁巳"
+      },
+      "naiveWallClockChart": "甲戌 丙寅 癸酉 戊午",
+      "trapNote": {
+        "en": "True Solar Time in Hong Kong shifts clock by -37.9 min (1994-02-16 11:25 -> 1994-02-16 10:47), flipping the pillar.",
+        "ja": "香港の真太陽時補正（-37.9分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "香港真太陽時校正 -37.9 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-066",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "新加坡",
+        "nameEn": "Singapore",
+        "country": "SG",
+        "iana": "Asia/Singapore",
+        "longitude": 103.8198
+      },
+      "wallClock": "1995-08-20 01:30",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1995-08-20 00:22",
+      "applied": {
+        "timeZone": "Asia/Singapore",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -67.7,
+        "solarLongitudeMinutes": -64.7,
+        "solarEquationMinutes": -2.9,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙亥",
+        "monthPillar": "甲申",
+        "dayPillar": "癸未",
+        "hourPillar": "壬子",
+        "dayMaster": "癸",
+        "fullChart": "乙亥 甲申 癸未 壬子"
+      },
+      "naiveWallClockChart": "乙亥 甲申 癸未 癸丑",
+      "trapNote": {
+        "en": "True Solar Time in Singapore shifts clock by -67.7 min (1995-08-20 01:30 -> 1995-08-20 00:22), flipping the pillar.",
+        "ja": "新加坡の真太陽時補正（-67.7分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "新加坡真太陽時校正 -67.7 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-067",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "新加坡",
+        "nameEn": "Singapore",
+        "country": "SG",
+        "iana": "Asia/Singapore",
+        "longitude": 103.8198
+      },
+      "wallClock": "2003-02-12 23:40",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "2003-02-12 22:20",
+      "applied": {
+        "timeZone": "Asia/Singapore",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -79.3,
+        "solarLongitudeMinutes": -64.7,
+        "solarEquationMinutes": -14.6,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "癸未",
+        "monthPillar": "甲寅",
+        "dayPillar": "丙辰",
+        "hourPillar": "己亥",
+        "dayMaster": "丙",
+        "fullChart": "癸未 甲寅 丙辰 己亥"
+      },
+      "naiveWallClockChart": "癸未 甲寅 丙辰 戊子",
+      "trapNote": {
+        "en": "True Solar Time in Singapore shifts clock by -79.3 min (2003-02-12 23:40 -> 2003-02-12 22:20), flipping the pillar.",
+        "ja": "新加坡の真太陽時補正（-79.3分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "新加坡真太陽時校正 -79.3 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-068",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "成都市",
+        "nameEn": "Chengdu",
+        "country": "CN",
+        "iana": "Asia/Shanghai",
+        "longitude": 104.0665
+      },
+      "wallClock": "1996-02-15 09:45",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1996-02-15 08:26",
+      "applied": {
+        "timeZone": "Asia/Shanghai",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -78.3,
+        "solarLongitudeMinutes": -63.7,
+        "solarEquationMinutes": -14.6,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丙子",
+        "monthPillar": "庚寅",
+        "dayPillar": "壬午",
+        "hourPillar": "甲辰",
+        "dayMaster": "壬",
+        "fullChart": "丙子 庚寅 壬午 甲辰"
+      },
+      "naiveWallClockChart": "丙子 庚寅 壬午 乙巳",
+      "trapNote": {
+        "en": "True Solar Time in Chengdu shifts clock by -78.3 min (1996-02-15 09:45 -> 1996-02-15 08:26), flipping the pillar.",
+        "ja": "成都市の真太陽時補正（-78.3分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "成都市真太陽時校正 -78.3 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-069",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "紐約",
+        "nameEn": "New York",
+        "country": "US",
+        "iana": "America/New_York",
+        "longitude": -74.006
+      },
+      "wallClock": "1998-11-10 12:45",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1998-11-10 13:04",
+      "applied": {
+        "timeZone": "America/New_York",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 19.6,
+        "solarLongitudeMinutes": 4,
+        "solarEquationMinutes": 15.6,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊寅",
+        "monthPillar": "癸亥",
+        "dayPillar": "辛酉",
+        "hourPillar": "乙未",
+        "dayMaster": "辛",
+        "fullChart": "戊寅 癸亥 辛酉 乙未"
+      },
+      "naiveWallClockChart": "戊寅 癸亥 辛酉 甲午",
+      "trapNote": {
+        "en": "True Solar Time in New York shifts clock by +19.6 min (1998-11-10 12:45 -> 1998-11-10 13:04), flipping the pillar.",
+        "ja": "紐約の真太陽時補正（+19.6分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "紐約真太陽時校正 +19.6 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-070",
+      "category": "true_solar_time_jp_tw",
+      "city": {
+        "name": "洛杉磯",
+        "nameEn": "Los Angeles",
+        "country": "US",
+        "iana": "America/Los_Angeles",
+        "longitude": -118.2437
+      },
+      "wallClock": "1999-02-14 05:05",
+      "useTrueSolarTime": true,
+      "normalizedSolarTime": "1999-02-14 04:57",
+      "applied": {
+        "timeZone": "America/Los_Angeles",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": -7.6,
+        "solarLongitudeMinutes": 7,
+        "solarEquationMinutes": -14.6,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己卯",
+        "monthPillar": "丙寅",
+        "dayPillar": "丁酉",
+        "hourPillar": "壬寅",
+        "dayMaster": "丁",
+        "fullChart": "己卯 丙寅 丁酉 壬寅"
+      },
+      "naiveWallClockChart": "己卯 丙寅 丁酉 癸卯",
+      "trapNote": {
+        "en": "True Solar Time in Los Angeles shifts clock by -7.6 min (1999-02-14 05:05 -> 1999-02-14 04:57), flipping the pillar.",
+        "ja": "洛杉磯の真太陽時補正（-7.6分）により時刻境界をまたぎ、柱が切り替わるケース。",
+        "zhHant": "洛杉磯真太陽時校正 -7.6 分鐘，跨過時辰／換日邊界導致干支翻柱。"
+      }
+    },
+    {
+      "id": "BZ-071",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1988-05-14 23:15",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1988-05-15 23:15",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "戊辰",
+        "monthPillar": "丁巳",
+        "dayPillar": "庚午",
+        "hourPillar": "丙子",
+        "dayMaster": "庚",
+        "fullChart": "戊辰 丁巳 庚午 丙子"
+      },
+      "naiveWallClockChart": "戊辰 丁巳 己巳 甲子",
+      "trapNote": {
+        "en": "Late Zi hour (1988-05-14 23:15): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-072",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1990-08-21 23:20",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1990-08-22 23:20",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "庚午",
+        "monthPillar": "甲申",
+        "dayPillar": "己未",
+        "hourPillar": "甲子",
+        "dayMaster": "己",
+        "fullChart": "庚午 甲申 己未 甲子"
+      },
+      "naiveWallClockChart": "庚午 甲申 戊午 壬子",
+      "trapNote": {
+        "en": "Late Zi hour (1990-08-21 23:20): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-073",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1992-12-31 23:45",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1993-01-01 23:45",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "壬申",
+        "monthPillar": "壬子",
+        "dayPillar": "壬午",
+        "hourPillar": "庚子",
+        "dayMaster": "壬",
+        "fullChart": "壬申 壬子 壬午 庚子"
+      },
+      "naiveWallClockChart": "壬申 壬子 辛巳 戊子",
+      "trapNote": {
+        "en": "Late Zi hour (1992-12-31 23:45): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-074",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "1994-03-19 23:10",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1994-03-20 23:10",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "甲戌",
+        "monthPillar": "丁卯",
+        "dayPillar": "乙巳",
+        "hourPillar": "丙子",
+        "dayMaster": "乙",
+        "fullChart": "甲戌 丁卯 乙巳 丙子"
+      },
+      "naiveWallClockChart": "甲戌 丁卯 甲辰 甲子",
+      "trapNote": {
+        "en": "Late Zi hour (1994-03-19 23:10): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-075",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1995-07-04 23:30",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1995-07-05 23:30",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "乙亥",
+        "monthPillar": "壬午",
+        "dayPillar": "丁酉",
+        "hourPillar": "庚子",
+        "dayMaster": "丁",
+        "fullChart": "乙亥 壬午 丁酉 庚子"
+      },
+      "naiveWallClockChart": "乙亥 壬午 丙申 戊子",
+      "trapNote": {
+        "en": "Late Zi hour (1995-07-04 23:30): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-076",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1996-02-03 23:40",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1996-02-04 23:40",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "乙亥",
+        "monthPillar": "己丑",
+        "dayPillar": "辛未",
+        "hourPillar": "戊子",
+        "dayMaster": "辛",
+        "fullChart": "乙亥 己丑 辛未 戊子"
+      },
+      "naiveWallClockChart": "乙亥 己丑 庚午 丙子",
+      "trapNote": {
+        "en": "Late Zi hour (1996-02-03 23:40): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-077",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "高雄市",
+        "nameEn": "Kaohsiung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.3014
+      },
+      "wallClock": "1997-09-07 23:22",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1997-09-08 23:22",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "丁丑",
+        "monthPillar": "己酉",
+        "dayPillar": "癸丑",
+        "hourPillar": "壬子",
+        "dayMaster": "癸",
+        "fullChart": "丁丑 己酉 癸丑 壬子"
+      },
+      "naiveWallClockChart": "丁丑 戊申 壬子 庚子",
+      "trapNote": {
+        "en": "Late Zi hour (1997-09-07 23:22): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-078",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1998-11-22 23:12",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1998-11-23 23:12",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "戊寅",
+        "monthPillar": "癸亥",
+        "dayPillar": "甲戌",
+        "hourPillar": "甲子",
+        "dayMaster": "甲",
+        "fullChart": "戊寅 癸亥 甲戌 甲子"
+      },
+      "naiveWallClockChart": "戊寅 癸亥 癸酉 壬子",
+      "trapNote": {
+        "en": "Late Zi hour (1998-11-22 23:12): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-079",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1999-06-15 23:50",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1999-06-16 23:50",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "己卯",
+        "monthPillar": "庚午",
+        "dayPillar": "己亥",
+        "hourPillar": "甲子",
+        "dayMaster": "己",
+        "fullChart": "己卯 庚午 己亥 甲子"
+      },
+      "naiveWallClockChart": "己卯 庚午 戊戌 壬子",
+      "trapNote": {
+        "en": "Late Zi hour (1999-06-15 23:50): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-080",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "札幌",
+        "nameEn": "Sapporo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 141.3464
+      },
+      "wallClock": "2000-02-29 23:25",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2000-03-01 23:25",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "庚辰",
+        "monthPillar": "戊寅",
+        "dayPillar": "戊午",
+        "hourPillar": "壬子",
+        "dayMaster": "戊",
+        "fullChart": "庚辰 戊寅 戊午 壬子"
+      },
+      "naiveWallClockChart": "庚辰 戊寅 丁巳 庚子",
+      "trapNote": {
+        "en": "Late Zi hour (2000-02-29 23:25): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-081",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2001-10-31 23:35",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2001-11-01 23:35",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "辛巳",
+        "monthPillar": "戊戌",
+        "dayPillar": "戊辰",
+        "hourPillar": "壬子",
+        "dayMaster": "戊",
+        "fullChart": "辛巳 戊戌 戊辰 壬子"
+      },
+      "naiveWallClockChart": "辛巳 戊戌 丁卯 庚子",
+      "trapNote": {
+        "en": "Late Zi hour (2001-10-31 23:35): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-082",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "2003-01-31 23:48",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2003-02-01 23:48",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "壬午",
+        "monthPillar": "癸丑",
+        "dayPillar": "乙巳",
+        "hourPillar": "丙子",
+        "dayMaster": "乙",
+        "fullChart": "壬午 癸丑 乙巳 丙子"
+      },
+      "naiveWallClockChart": "壬午 癸丑 甲辰 甲子",
+      "trapNote": {
+        "en": "Late Zi hour (2003-01-31 23:48): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-083",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2005-04-18 23:18",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2005-04-19 23:18",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "乙酉",
+        "monthPillar": "庚辰",
+        "dayPillar": "癸酉",
+        "hourPillar": "壬子",
+        "dayMaster": "癸",
+        "fullChart": "乙酉 庚辰 癸酉 壬子"
+      },
+      "naiveWallClockChart": "乙酉 庚辰 壬申 庚子",
+      "trapNote": {
+        "en": "Late Zi hour (2005-04-18 23:18): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-084",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "2008-08-08 23:05",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2008-08-09 23:05",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "戊子",
+        "monthPillar": "庚申",
+        "dayPillar": "辛巳",
+        "hourPillar": "戊子",
+        "dayMaster": "辛",
+        "fullChart": "戊子 庚申 辛巳 戊子"
+      },
+      "naiveWallClockChart": "戊子 庚申 庚辰 丙子",
+      "trapNote": {
+        "en": "Late Zi hour (2008-08-08 23:05): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-085",
+      "category": "late_zi_day_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "2016-02-28 23:42",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "2016-02-29 23:42",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 0,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": true
+      },
+      "expected": {
+        "yearPillar": "丙申",
+        "monthPillar": "庚寅",
+        "dayPillar": "辛巳",
+        "hourPillar": "戊子",
+        "dayMaster": "辛",
+        "fullChart": "丙申 庚寅 辛巳 戊子"
+      },
+      "naiveWallClockChart": "丙申 庚寅 庚辰 丙子",
+      "trapNote": {
+        "en": "Late Zi hour (2016-02-28 23:42): Day Pillar advances to next day at 23:00 while Year/Month solar terms follow actual moment.",
+        "ja": "23時台（晚子時）の出生。23:00日界により日柱は翌日扱い、年・月柱の節入りは実時刻で判定。",
+        "zhHant": "23:00 後晚子時出生，依 23:00 換日規則日柱計入次日，年／月柱節氣仍依真實時刻判定。"
+      }
+    },
+    {
+      "id": "BZ-086",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1948-07-10 01:20",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1948-07-10 00:20",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊子",
+        "monthPillar": "己未",
+        "dayPillar": "丙申",
+        "hourPillar": "戊子",
+        "dayMaster": "丙",
+        "fullChart": "戊子 己未 丙申 戊子"
+      },
+      "naiveWallClockChart": "戊子 己未 丙申 己丑",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Tokyo on 1948-07-10 01:20; rolling back to standard time flips the pillar.",
+        "ja": "東京の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "東京當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-087",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "大阪",
+        "nameEn": "Osaka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 135.5023
+      },
+      "wallClock": "1949-06-15 23:30",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1949-06-15 22:30",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己丑",
+        "monthPillar": "庚午",
+        "dayPillar": "丙子",
+        "hourPillar": "己亥",
+        "dayMaster": "丙",
+        "fullChart": "己丑 庚午 丙子 己亥"
+      },
+      "naiveWallClockChart": "己丑 庚午 丙子 戊子",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Osaka on 1949-06-15 23:30; rolling back to standard time flips the pillar.",
+        "ja": "大阪の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "大阪當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-088",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "東京",
+        "nameEn": "Tokyo",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 139.6917
+      },
+      "wallClock": "1950-08-05 13:15",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1950-08-05 12:15",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "庚寅",
+        "monthPillar": "癸未",
+        "dayPillar": "壬申",
+        "hourPillar": "丙午",
+        "dayMaster": "壬",
+        "fullChart": "庚寅 癸未 壬申 丙午"
+      },
+      "naiveWallClockChart": "庚寅 癸未 壬申 丁未",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Tokyo on 1950-08-05 13:15; rolling back to standard time flips the pillar.",
+        "ja": "東京の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "東京當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-089",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "福岡",
+        "nameEn": "Fukuoka",
+        "country": "JP",
+        "iana": "Asia/Tokyo",
+        "longitude": 130.4017
+      },
+      "wallClock": "1951-07-22 09:35",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1951-07-22 08:35",
+      "applied": {
+        "timeZone": "Asia/Tokyo",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛卯",
+        "monthPillar": "乙未",
+        "dayPillar": "癸亥",
+        "hourPillar": "丙辰",
+        "dayMaster": "癸",
+        "fullChart": "辛卯 乙未 癸亥 丙辰"
+      },
+      "naiveWallClockChart": "辛卯 乙未 癸亥 丁巳",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Fukuoka on 1951-07-22 09:35; rolling back to standard time flips the pillar.",
+        "ja": "福岡の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "福岡當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-090",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1955-07-12 01:15",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1955-07-12 00:15",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙未",
+        "monthPillar": "癸未",
+        "dayPillar": "甲戌",
+        "hourPillar": "甲子",
+        "dayMaster": "甲",
+        "fullChart": "乙未 癸未 甲戌 甲子"
+      },
+      "naiveWallClockChart": "乙未 癸未 甲戌 乙丑",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Taipei on 1955-07-12 01:15; rolling back to standard time flips the pillar.",
+        "ja": "台北市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "台北市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-091",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "台中市",
+        "nameEn": "Taichung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.6736
+      },
+      "wallClock": "1960-08-18 23:25",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1960-08-18 22:25",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "庚子",
+        "monthPillar": "甲申",
+        "dayPillar": "戊寅",
+        "hourPillar": "癸亥",
+        "dayMaster": "戊",
+        "fullChart": "庚子 甲申 戊寅 癸亥"
+      },
+      "naiveWallClockChart": "庚子 甲申 戊寅 壬子",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Taichung on 1960-08-18 23:25; rolling back to standard time flips the pillar.",
+        "ja": "台中市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "台中市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-092",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1974-06-20 11:20",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1974-06-20 10:20",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "甲寅",
+        "monthPillar": "庚午",
+        "dayPillar": "壬辰",
+        "hourPillar": "乙巳",
+        "dayMaster": "壬",
+        "fullChart": "甲寅 庚午 壬辰 乙巳"
+      },
+      "naiveWallClockChart": "甲寅 庚午 壬辰 丙午",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Taipei on 1974-06-20 11:20; rolling back to standard time flips the pillar.",
+        "ja": "台北市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "台北市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-093",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "高雄市",
+        "nameEn": "Kaohsiung",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.3014
+      },
+      "wallClock": "1975-07-28 23:40",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1975-07-28 22:40",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "乙卯",
+        "monthPillar": "癸未",
+        "dayPillar": "乙亥",
+        "hourPillar": "丁亥",
+        "dayMaster": "乙",
+        "fullChart": "乙卯 癸未 乙亥 丁亥"
+      },
+      "naiveWallClockChart": "乙卯 癸未 乙亥 丙子",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Kaohsiung on 1975-07-28 23:40; rolling back to standard time flips the pillar.",
+        "ja": "高雄市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "高雄市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-094",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "台北市",
+        "nameEn": "Taipei",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 121.5654
+      },
+      "wallClock": "1979-08-10 01:10",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1979-08-10 00:10",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己未",
+        "monthPillar": "壬申",
+        "dayPillar": "己酉",
+        "hourPillar": "甲子",
+        "dayMaster": "己",
+        "fullChart": "己未 壬申 己酉 甲子"
+      },
+      "naiveWallClockChart": "己未 壬申 己酉 乙丑",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Taipei on 1979-08-10 01:10; rolling back to standard time flips the pillar.",
+        "ja": "台北市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "台北市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-095",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "台南市",
+        "nameEn": "Tainan",
+        "country": "TW",
+        "iana": "Asia/Taipei",
+        "longitude": 120.2133
+      },
+      "wallClock": "1979-07-04 15:20",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1979-07-04 14:20",
+      "applied": {
+        "timeZone": "Asia/Taipei",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "己未",
+        "monthPillar": "庚午",
+        "dayPillar": "壬申",
+        "hourPillar": "丁未",
+        "dayMaster": "壬",
+        "fullChart": "己未 庚午 壬申 丁未"
+      },
+      "naiveWallClockChart": "己未 庚午 壬申 戊申",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Tainan on 1979-07-04 15:20; rolling back to standard time flips the pillar.",
+        "ja": "台南市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "台南市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-096",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "上海市",
+        "nameEn": "Shanghai",
+        "country": "CN",
+        "iana": "Asia/Shanghai",
+        "longitude": 121.4737
+      },
+      "wallClock": "1986-07-15 01:20",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1986-07-15 00:20",
+      "applied": {
+        "timeZone": "Asia/Shanghai",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丙寅",
+        "monthPillar": "乙未",
+        "dayPillar": "庚申",
+        "hourPillar": "丙子",
+        "dayMaster": "庚",
+        "fullChart": "丙寅 乙未 庚申 丙子"
+      },
+      "naiveWallClockChart": "丙寅 乙未 庚申 丁丑",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Shanghai on 1986-07-15 01:20; rolling back to standard time flips the pillar.",
+        "ja": "上海市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "上海市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-097",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "北京市",
+        "nameEn": "Beijing",
+        "country": "CN",
+        "iana": "Asia/Shanghai",
+        "longitude": 116.4074
+      },
+      "wallClock": "1987-06-22 23:35",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1987-06-22 22:35",
+      "applied": {
+        "timeZone": "Asia/Shanghai",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "丁卯",
+        "monthPillar": "丙午",
+        "dayPillar": "壬寅",
+        "hourPillar": "辛亥",
+        "dayMaster": "壬",
+        "fullChart": "丁卯 丙午 壬寅 辛亥"
+      },
+      "naiveWallClockChart": "丁卯 丙午 壬寅 庚子",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Beijing on 1987-06-22 23:35; rolling back to standard time flips the pillar.",
+        "ja": "北京市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "北京市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-098",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "上海市",
+        "nameEn": "Shanghai",
+        "country": "CN",
+        "iana": "Asia/Shanghai",
+        "longitude": 121.4737
+      },
+      "wallClock": "1988-08-09 13:15",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1988-08-09 12:15",
+      "applied": {
+        "timeZone": "Asia/Shanghai",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "戊辰",
+        "monthPillar": "庚申",
+        "dayPillar": "丙申",
+        "hourPillar": "甲午",
+        "dayMaster": "丙",
+        "fullChart": "戊辰 庚申 丙申 甲午"
+      },
+      "naiveWallClockChart": "戊辰 庚申 丙申 乙未",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Shanghai on 1988-08-09 13:15; rolling back to standard time flips the pillar.",
+        "ja": "上海市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "上海市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-099",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "廣州市",
+        "nameEn": "Guangzhou",
+        "country": "CN",
+        "iana": "Asia/Shanghai",
+        "longitude": 113.2644
+      },
+      "wallClock": "1990-07-03 23:25",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1990-07-03 22:25",
+      "applied": {
+        "timeZone": "Asia/Shanghai",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "庚午",
+        "monthPillar": "壬午",
+        "dayPillar": "己巳",
+        "hourPillar": "乙亥",
+        "dayMaster": "己",
+        "fullChart": "庚午 壬午 己巳 乙亥"
+      },
+      "naiveWallClockChart": "庚午 壬午 己巳 甲子",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Guangzhou on 1990-07-03 23:25; rolling back to standard time flips the pillar.",
+        "ja": "廣州市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "廣州市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    },
+    {
+      "id": "BZ-100",
+      "category": "historical_dst_boundary",
+      "city": {
+        "name": "杭州市",
+        "nameEn": "Hangzhou",
+        "country": "CN",
+        "iana": "Asia/Shanghai",
+        "longitude": 120.1551
+      },
+      "wallClock": "1991-08-18 07:25",
+      "useTrueSolarTime": false,
+      "normalizedSolarTime": "1991-08-18 06:25",
+      "applied": {
+        "timeZone": "Asia/Shanghai",
+        "dstShiftMinutes": 60,
+        "solarCorrectionMinutes": 0,
+        "solarLongitudeMinutes": 0,
+        "solarEquationMinutes": 0,
+        "dayBoundaryShift": false
+      },
+      "expected": {
+        "yearPillar": "辛未",
+        "monthPillar": "丙申",
+        "dayPillar": "庚申",
+        "hourPillar": "己卯",
+        "dayMaster": "庚",
+        "fullChart": "辛未 丙申 庚申 己卯"
+      },
+      "naiveWallClockChart": "辛未 丙申 庚申 庚辰",
+      "trapNote": {
+        "en": "Historical DST (+60m) active in Hangzhou on 1991-08-18 07:25; rolling back to standard time flips the pillar.",
+        "ja": "杭州市の旧サマータイム（+60分）実施期間。標準時への戻し補正で柱が変わるケース。",
+        "zhHant": "杭州市當時實施夏令時（+60 分鐘），回撥標準時後跨界翻柱。"
+      }
+    }
+  ]
+}
