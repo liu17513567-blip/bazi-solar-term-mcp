@@ -1,5 +1,7 @@
 # bazi-solar-term-mcp
 
+[![bazi-solar-term-mcp MCP server](https://glama.ai/mcp/servers/liu17513567-blip/bazi-solar-term-mcp/badges/card.svg)](https://glama.ai/mcp/servers/liu17513567-blip/bazi-solar-term-mcp)
+
 > **Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字) MCP Server, CLI, Agent Skill & 100-Case Solar-Term Boundary Benchmark (MIT)**
 
 [日本語 README](./README.ja.md) · [繁體中文 README](./README.zh-Hant.md) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [Official Methodology (Fate Partner)](https://fatepartner.com/en/facts)
