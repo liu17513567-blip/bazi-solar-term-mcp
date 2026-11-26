@@ -97,9 +97,11 @@ async function testMcpStdio() {
     { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', clientInfo: { name: 'test', version: '1.0' } } },
     { jsonrpc: '2.0', method: 'notifications/initialized' },
     { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
+    { jsonrpc: '2.0', id: 3, method: 'resources/list', params: {} },
+    { jsonrpc: '2.0', id: 4, method: 'prompts/list', params: {} },
     {
       jsonrpc: '2.0',
-      id: 3,
+      id: 5,
       method: 'tools/call',
       params: {
         name: 'calculate_bazi_chart',
@@ -118,12 +120,14 @@ async function testMcpStdio() {
     child.on('error', reject);
   });
 
-  assert.equal(responses.length, 3, 'Expected 3 JSON-RPC responses (notification produces none)');
+  assert.equal(responses.length, 5, 'Expected 5 JSON-RPC responses (notification produces none)');
   assert.equal(responses[0].result.serverInfo.name, 'bazi-solar-term-mcp');
   assert.equal(responses[1].result.tools.length, 3);
-  const toolPayload = JSON.parse(responses[2].result.content[0].text);
+  assert.deepEqual(responses[2].result.resources, []);
+  assert.deepEqual(responses[3].result.prompts, []);
+  const toolPayload = JSON.parse(responses[4].result.content[0].text);
   assert.equal(toolPayload.fullChart, '壬申 庚戌 癸未 癸丑');
-  console.log('[PASS] MCP JSON-RPC 2.0 stdio handshake, tools/list (3 tools) & tools/call verified');
+  console.log('[PASS] MCP JSON-RPC 2.0 stdio handshake, tools/list (3 tools), resources/list, prompts/list & tools/call verified');
 }
 
 await testMcpStdio();

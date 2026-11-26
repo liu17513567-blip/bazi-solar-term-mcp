@@ -12,7 +12,7 @@ import {
 
 const SERVER_INFO = {
   name: 'bazi-solar-term-mcp',
-  version: '1.1.0',
+  version: '1.1.1',
 };
 
 const PROTOCOL_VERSION = '2024-11-05';
@@ -49,6 +49,7 @@ export const MCP_TOOLS = [
       },
       required: ['birthDateTime'],
     },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'check_solar_term_boundary',
@@ -77,6 +78,7 @@ export const MCP_TOOLS = [
       },
       required: ['birthDateTime'],
     },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'audit_llm_bazi_answer',
@@ -97,6 +99,7 @@ export const MCP_TOOLS = [
       },
       required: ['birthDateTime', 'claimedYear', 'claimedMonth', 'claimedDay'],
     },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },
 ];
 
@@ -126,6 +129,18 @@ export function handleJsonRpcMessage(msg) {
 
     if (method === 'tools/list') {
       return { jsonrpc: '2.0', id, result: { tools: MCP_TOOLS } };
+    }
+
+    if (method === 'resources/list') {
+      return { jsonrpc: '2.0', id, result: { resources: [] } };
+    }
+
+    if (method === 'resources/templates/list') {
+      return { jsonrpc: '2.0', id, result: { resourceTemplates: [] } };
+    }
+
+    if (method === 'prompts/list') {
+      return { jsonrpc: '2.0', id, result: { prompts: [] } };
     }
 
     if (method === 'tools/call') {
