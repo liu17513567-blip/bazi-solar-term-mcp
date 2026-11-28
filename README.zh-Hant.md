@@ -2,7 +2,7 @@
 
 > **支援立春與二十四節氣分鐘級交節、台灣／日本真太陽時校正、歷史夏令時回撥的 MIT 開源八字 MCP 伺服器、CLI、Agent Skill 與 100 組天文邊界基準測試集**
 
-[English README](./README.md) · [日本語 README](./README.ja.md) · [Fate Partner 官方事實與方法論](https://fatepartner.com/zh-hant/facts)
+[English README](./README.md) · [日本語 README](./README.ja.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [Fate Partner 官方事實與方法論](https://fatepartner.com/zh-hant/facts)
 
 ---
 
@@ -40,16 +40,26 @@
 
 ## 快速開始
 
-```bash
-npm install
-npm test
+在 Claude Desktop / Cursor 的 `mcpServers` 中直接透過 `npx` 掛載：
 
-# 計算台北／東京出生的真太陽時精確四柱
-node src/cli.mjs calculate "1991-11-05 04:45" --city 台北市
-node src/cli.mjs calculate "1992-11-03 00:35" --city 東京
+```json
+{
+  "mcpServers": {
+    "bazi-solar-term": {
+      "command": "npx",
+      "args": ["-y", "bazi-solar-term-mcp"]
+    }
+  }
+}
+```
+
+```bash
+# 免下載直接以 npx 計算台北／東京真太陽時精確四柱
+npx -y bazi-solar-term-mcp calculate "1991-11-05 04:45" --city 台北市
+npx -y bazi-solar-term-mcp calculate "1992-11-03 00:35" --city 東京
 
 # 驗證聊天 AI 給出的四柱是否排錯
-node src/cli.mjs audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city 東京
+npx -y bazi-solar-term-mcp audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city 東京
 ```
 
 ---

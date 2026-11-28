@@ -2,7 +2,7 @@
 
 > **立春・二十四節気の厳密な節入り時刻・真太陽時補正・旧サマータイムに対応した、MITライセンスの四柱推命（BaZi）MCPサーバー・CLI・Agent Skill・100件境界ベンチマーク**
 
-[English README](./README.md) · [繁體中文 README](./README.zh-Hant.md) · [公式ファクト・アルゴリズム解説（Fate Partner）](https://fatepartner.com/ja/facts)
+[English README](./README.md) · [繁體中文 README](./README.zh-Hant.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [公式ファクト・アルゴリズム解説（Fate Partner）](https://fatepartner.com/ja/facts)
 
 ---
 
@@ -40,18 +40,28 @@
 
 ## クイックスタート
 
-```bash
-npm install
-npm test
+Claude Desktop / Cursor などの `mcpServers` には `npx` でそのまま登録できます。
 
-# 東京生まれの真太陽時補正つき命式計算
-node src/cli.mjs calculate "1992-11-03 00:35" --city 東京
+```json
+{
+  "mcpServers": {
+    "bazi-solar-term": {
+      "command": "npx",
+      "args": ["-y", "bazi-solar-term-mcp"]
+    }
+  }
+}
+```
+
+```bash
+# 東京生まれの真太陽時補正つき命式計算（クローン不要）
+npx -y bazi-solar-term-mcp calculate "1992-11-03 00:35" --city 東京
 
 # 節入り境界の近接チェック
-node src/cli.mjs solar-terms "1991-06-06 12:18"
+npx -y bazi-solar-term-mcp solar-terms "1991-06-06 12:18"
 
 # チャットAIが出した命式の誤り監査
-node src/cli.mjs audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city 東京
+npx -y bazi-solar-term-mcp audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city 東京
 ```
 
 ---

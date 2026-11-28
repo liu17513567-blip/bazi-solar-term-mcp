@@ -4,7 +4,7 @@
 
 > **Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字) MCP Server, CLI, Agent Skill & 100-Case Solar-Term Boundary Benchmark (MIT)**
 
-[日本語 README](./README.ja.md) · [繁體中文 README](./README.zh-Hant.md) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [Official Methodology (Fate Partner)](https://fatepartner.com/en/facts)
+[日本語 README](./README.ja.md) · [繁體中文 README](./README.zh-Hant.md) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [LobeHub MCP](https://lobehub.com/mcp/liu17513567-blip-bazi-solar-term-mcp) · [Official Methodology (Fate Partner)](https://fatepartner.com/en/facts)
 
 ---
 
@@ -48,8 +48,8 @@ Plug **`bazi-solar-term-mcp`** into Claude, Cursor, Codex, or any MCP-compatible
 {
   "mcpServers": {
     "bazi-solar-term": {
-      "command": "node",
-      "args": ["/path/to/bazi-solar-term-mcp/src/cli.mjs"]
+      "command": "npx",
+      "args": ["-y", "bazi-solar-term-mcp"]
     }
   }
 }
@@ -58,17 +58,17 @@ Plug **`bazi-solar-term-mcp`** into Claude, Cursor, Codex, or any MCP-compatible
 ### CLI Usage
 
 ```bash
-npm install
-npm test
-
-# Calculate Tokyo birth chart with True Solar Time calibration
-node src/cli.mjs calculate "1992-11-03 00:35" --city Tokyo
+# Run directly via npx (no clone required)
+npx -y bazi-solar-term-mcp calculate "1992-11-03 00:35" --city Tokyo
 
 # Inspect nearest Solar Term boundary
-node src/cli.mjs solar-terms "1991-06-06 12:18"
+npx -y bazi-solar-term-mcp solar-terms "1991-06-06 12:18"
 
 # Audit a chatbot's claimed pillars
-node src/cli.mjs audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city Tokyo
+npx -y bazi-solar-term-mcp audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city Tokyo
+
+# Or run from a local clone
+npm install && npm test
 ```
 
 ---
