@@ -5,7 +5,7 @@ description: Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字
 
 # BaZi Solar-Term Calculator Skill
 
-General-purpose LLMs frequently hallucinate BaZi / Four Pillars charts around Start of Spring (立春), the 24 Solar Terms (二十四節気 / 二十四節氣), True Solar Time longitude boundaries, historical Daylight Saving Time, and late Zi hour (23:00-23:59). In Fate Partner's 100-case astronomical boundary benchmark, raw LLM computation failed on **74% of edge cases** (including **22% Day Master errors** and **52% Hour Pillar errors**).
+General-purpose LLMs frequently hallucinate BaZi / Four Pillars charts around Start of Spring (立春), the 24 Solar Terms (二十四節気 / 二十四節氣), True Solar Time longitude boundaries, historical Daylight Saving Time, and late Zi hour (23:00-23:59). In Fate Partner's public 5-model, 100-case universal-UTC boundary benchmark (v1.1), zero-tool error rates reached **78.0% on DeepSeek-Chat**, **44.0% on Gemini 3.8 Flash** (95% error on True Solar Time), **16.0% on Claude Sonnet 5.5**, and **4.0% on Claude Opus 5.5**, while **Gemini 4 Carbon** needed ~105k thinking tokens (~18 minutes) to match this deterministic engine's **<2 ms / 0-token / 100.0% exact** output.
 
 ## Hard Rules for Agents
 

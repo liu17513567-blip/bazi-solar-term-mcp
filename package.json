@@ -1,14 +1,31 @@
 {
   "name": "@fatepartner/bazi-solar-term-mcp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字) MCP server, CLI, Agent Skill & 100-case solar-term boundary benchmark. Eliminates LLM pillar hallucinations with exact astronomical 24 solar-term transitions, IANA historical DST rollback, and True Solar Time calibration.",
   "type": "module",
   "license": "MIT",
+  "author": "Fate Partner (https://fatepartner.com)",
   "homepage": "https://fatepartner.com",
+  "bugs": {
+    "url": "https://github.com/liu17513567-blip/bazi-solar-term-mcp/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/liu17513567-blip/bazi-solar-term-mcp.git"
   },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src/",
+    "benchmark/",
+    "SKILL.md",
+    "glama.json",
+    "README.md",
+    "README.ja.md",
+    "README.zh-Hant.md",
+    "LICENSE"
+  ],
   "keywords": [
     "bazi",
     "four-pillars-of-destiny",
