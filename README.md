@@ -2,10 +2,11 @@
 
 [![bazi-solar-term-mcp MCP server](https://glama.ai/mcp/servers/liu17513567-blip/bazi-solar-term-mcp/badges/card.svg)](https://glama.ai/mcp/servers/liu17513567-blip/bazi-solar-term-mcp)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/liu17513567-blip/bazi-solar-term-mcp)
+[![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
 
 > **Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字) MCP Server, CLI, Agent Skill & 100-Case Solar-Term Boundary Benchmark (MIT)**
 
-[日本語 README](./README.ja.md) · [繁體中文 README](./README.zh-Hant.md) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [LobeHub MCP](https://lobehub.com/mcp/liu17513567-blip-bazi-solar-term-mcp) · [Official Methodology (Fate Partner)](https://fatepartner.com/en/facts)
+[日本語 README](./README.ja.md) · [繁體中文 README](./README.zh-Hant.md) · [Hosted Remote MCP Guide](https://fatepartner.com/en/mcp) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [LobeHub MCP](https://lobehub.com/mcp/liu17513567-blip-bazi-solar-term-mcp) · [Official Methodology (Fate Partner)](https://fatepartner.com/en/facts)
 
 ---
 
@@ -43,7 +44,25 @@ Plug **`bazi-solar-term-mcp`** into Claude, Cursor, Codex, or any MCP-compatible
 
 ## Quick Start (MCP Server)
 
-### Claude Desktop / Cursor / Windsurf (`mcpServers`)
+### Option 1: Hosted Remote MCP (`https://fatepartner.com/api/mcp`, zero install)
+
+No Node.js or local package installation required. Connect Claude Web/Code, Cursor, Windsurf, Codex, or ChatGPT directly to our stateless, zero-auth, read-only Streamable-HTTP MCP server:
+
+- **Remote MCP Endpoint**: `https://fatepartner.com/api/mcp`
+- **Multi-Client Setup Guide (Claude / Cursor / Codex / ChatGPT)**: [https://fatepartner.com/en/mcp](https://fatepartner.com/en/mcp)
+- **OpenAPI 3.1 Schema (ChatGPT Custom GPT Actions & REST)**: `https://fatepartner.com/api/mcp/openapi.json`
+
+```json
+{
+  "mcpServers": {
+    "bazi-solar-term": {
+      "url": "https://fatepartner.com/api/mcp"
+    }
+  }
+}
+```
+
+### Option 2: Local `npx` / stdio (Claude Desktop / Cursor / Windsurf)
 
 ```json
 {

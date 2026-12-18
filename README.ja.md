@@ -1,8 +1,10 @@
 # bazi-solar-term-mcp（四柱推命・二十四節気 確定計算 MCP サーバー）
 
+[![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
+
 > **立春・二十四節気の厳密な節入り時刻・真太陽時補正・旧サマータイムに対応した、MITライセンスの四柱推命（BaZi）MCPサーバー・CLI・Agent Skill・100件境界ベンチマーク**
 
-[English README](./README.md) · [繁體中文 README](./README.zh-Hant.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [公式ファクト・アルゴリズム解説（Fate Partner）](https://fatepartner.com/ja/facts)
+[English README](./README.md) · [繁體中文 README](./README.zh-Hant.md) · [クラウド Remote MCP 接続ガイド](https://fatepartner.com/ja/mcp) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [公式ファクト・アルゴリズム解説（Fate Partner）](https://fatepartner.com/ja/facts)
 
 ---
 
@@ -40,7 +42,27 @@
 
 ## クイックスタート
 
-Claude Desktop / Cursor などの `mcpServers` には `npx` でそのまま登録できます。
+### Option 1: クラウド Remote MCP（`https://fatepartner.com/api/mcp`・インストール不要）
+
+Node.js やローカルパッケージの導入なしで、認証不要・読み取り専用の Streamable-HTTP MCP へ直接接続できます。
+
+- **Remote MCP エンドポイント**: `https://fatepartner.com/api/mcp`
+- **クライアント別設定ガイド（Claude / Cursor / Codex / ChatGPT）**: [https://fatepartner.com/ja/mcp](https://fatepartner.com/ja/mcp)
+- **OpenAPI 3.1 スキーマ**: `https://fatepartner.com/api/mcp/openapi.json`
+
+```json
+{
+  "mcpServers": {
+    "bazi-solar-term": {
+      "url": "https://fatepartner.com/api/mcp"
+    }
+  }
+}
+```
+
+### Option 2: ローカル `npx` / stdio 実行
+
+Claude Desktop / Cursor などの `mcpServers` に `npx` でそのまま登録することもできます。
 
 ```json
 {

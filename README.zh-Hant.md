@@ -1,8 +1,10 @@
 # bazi-solar-term-mcp（確定性八字節氣排盤 MCP 伺服器）
 
+[![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
+
 > **支援立春與二十四節氣分鐘級交節、台灣／日本真太陽時校正、歷史夏令時回撥的 MIT 開源八字 MCP 伺服器、CLI、Agent Skill 與 100 組天文邊界基準測試集**
 
-[English README](./README.md) · [日本語 README](./README.ja.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [Fate Partner 官方事實與方法論](https://fatepartner.com/zh-hant/facts)
+[English README](./README.md) · [日本語 README](./README.ja.md) · [雲端 Remote MCP 接入指南](https://fatepartner.com/zh-hant/mcp) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [Fate Partner 官方事實與方法論](https://fatepartner.com/zh-hant/facts)
 
 ---
 
@@ -40,7 +42,27 @@
 
 ## 快速開始
 
-在 Claude Desktop / Cursor 的 `mcpServers` 中直接透過 `npx` 掛載：
+### Option 1：雲端 Remote MCP（`https://fatepartner.com/api/mcp`・免安裝零鑑權）
+
+無需在本機安裝 Node.js 或套件，即可將 Claude、Cursor、Windsurf、Codex 或 ChatGPT 直接連接至唯讀、無狀態的 Streamable-HTTP 端點：
+
+- **雲端 Remote MCP 端點**: `https://fatepartner.com/api/mcp`
+- **多客戶端設定指南（Claude / Cursor / Codex / ChatGPT）**: [https://fatepartner.com/zh-hant/mcp](https://fatepartner.com/zh-hant/mcp)
+- **OpenAPI 3.1 Schema**: `https://fatepartner.com/api/mcp/openapi.json`
+
+```json
+{
+  "mcpServers": {
+    "bazi-solar-term": {
+      "url": "https://fatepartner.com/api/mcp"
+    }
+  }
+}
+```
+
+### Option 2：本地 `npx` / stdio 執行
+
+在 Claude Desktop / Cursor 的 `mcpServers` 中透過 `npx` 掛載：
 
 ```json
 {
