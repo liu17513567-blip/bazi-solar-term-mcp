@@ -12,7 +12,7 @@ import {
 
 const SERVER_INFO = {
   name: 'bazi-solar-term-mcp',
-  version: '1.1.4',
+  version: '1.1.5',
 };
 
 const PROTOCOL_VERSION = '2024-11-05';
