@@ -2,9 +2,21 @@
 
 [![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
 
-> **支援立春與二十四節氣分鐘級交節、台灣／日本真太陽時校正、歷史夏令時回撥的 MIT 開源八字 MCP 伺服器、CLI、Agent Skill 與 100 組天文邊界基準測試集**
+> **支援立春與二十四節氣分鐘級交節、台灣／日本真太陽時校正、歷史夏令時回撥、雙人八字合盤摘要與 2027 丁未年感情節奏查詢的 MIT 開源 MCP 伺服器（v1.2.0）、CLI、Agent Skill 與 100 組天文邊界基準測試集**
 
-[English README](./README.md) · [日本語 README](./README.ja.md) · [雲端 Remote MCP 接入指南](https://fatepartner.com/zh-hant/mcp) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [Fate Partner 官方事實與方法論](https://fatepartner.com/zh-hant/facts)
+[English README](./README.md) · [日本語 README](./README.ja.md) · [雲端 Remote MCP 接入指南](https://fatepartner.com/zh-hant/mcp) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp)
+
+**立即使用 Fate Partner 線上互動工具（免登入免綁卡）：**
+[免費八字排盤與大運](https://fatepartner.com/zh-hant/tools/bazi-chart) · [雙人八字合盤《關係說明書》](https://fatepartner.com/zh-hant/bazi-marriage) · [2027 丁未年伴侶感情流年](https://fatepartner.com/zh-hant/annual-2027) · [官方事實與方法論](https://fatepartner.com/zh-hant/facts)
+
+---
+
+## v1.2.0 新功能亮點
+
+在原有 3 個天文排盤與審計工具之上，v1.2.0 新增 2 個純確定性、唯讀、零 LLM 成本工具（雲端 Remote MCP `https://fatepartner.com/api/mcp` 與本機 `npx bazi-solar-term-mcp` 同步支援）：
+
+- **`analyze_bazi_compatibility_summary`（雙人八字互動摘要）**：精確計算雙方日主互動（天干五合／生剋比和／互相十神）、夫妻宮日支互動（六合／半合／六沖／刑／害／破／伏吟）、年月日時跨柱互動與表層五行互補。未知時辰自動以三柱嚴謹運算、絕不編造時辰，**嚴格不打相合分數、不做宿命論斷**。
+- **`check_2027_love_timing`（2027 丁未年感情節奏與 12 節氣月窗口）**：支援單人（solo）與雙人（couple）雙模式，依據 2027 丁未年精確世界時（UTC）12 節氣交節時刻，列出流年太歲訊號、日支夫妻宮與未土互動、十神與紅鸞／天喜／桃花標記，清楚區分「順勢推進月」與「放慢溝通月」。
 
 ---
 
@@ -32,11 +44,18 @@
 
 ---
 
-## 內建 3 個 MCP 工具
+## 內建 5 個唯讀 MCP 工具
 
 1. **`calculate_bazi_chart`**：依精確節氣時刻、全球城市經度真太陽時（內建台北／台中／台南／高雄／東京／大阪等）與歷史夏令時算出精確四柱、日主與五行分佈。
+   → 網頁互動排盤：[免費八字排盤與大運](https://fatepartner.com/zh-hant/tools/bazi-chart)
 2. **`check_solar_term_boundary`**：查詢指定年份二十四節氣交接分鐘，標示生辰是否落入高幻覺交節邊界。
+   → 曆法與驗證說明：[官方事實與方法論](https://fatepartner.com/zh-hant/facts)
 3. **`audit_llm_bazi_answer`**：將聊天 AI 給出的八字與確定性正解自動比對，精準指出哪幾柱排錯。
+   → 線上排盤核對：[免費八字排盤](https://fatepartner.com/zh-hant/tools/bazi-chart)
+4. **`analyze_bazi_compatibility_summary`** *(v1.2 新增)*：輸出非宿命、不打分的雙人八字合盤摘要（日主五合／十神互動、夫妻宮日支關係、年月日跨柱合沖刑害破與五行互補，完整相容未知時辰三柱分析）。
+   → 完整白話《關係說明書》＋專屬 AI 一對一深度追問：[免費體驗雙人八字合盤](https://fatepartner.com/zh-hant/bazi-marriage)
+5. **`check_2027_love_timing`** *(v1.2 新增)*：計算 2027 丁未年單人／雙人感情流年訊號與 12 節氣月節奏（精確 UTC 交節、歲月干支標籤、順勢月與放慢溝通月）。
+   → 深入流年節奏解析：[2027 丁未年伴侶感情流年](https://fatepartner.com/zh-hant/annual-2027)
 
 ---
 
@@ -75,22 +94,48 @@
 }
 ```
 
+---
+
+## v1.2 使用範例（CLI 與 JSON-RPC）
+
 ```bash
-# 免下載直接以 npx 計算台北／東京真太陽時精確四柱
+# 1. 免下載直接以 npx 計算台北／東京真太陽時精確四柱
 npx -y bazi-solar-term-mcp calculate "1991-11-05 04:45" --city 台北市
 npx -y bazi-solar-term-mcp calculate "1992-11-03 00:35" --city 東京
 
-# 驗證聊天 AI 給出的四柱是否排錯
+# 2. 驗證聊天 AI 給出的四柱是否排錯
 npx -y bazi-solar-term-mcp audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city 東京
+
+# 3. 雙人八字互動摘要（支援未知時辰三柱輸入 YYYY-MM-DD）
+npx -y bazi-solar-term-mcp compatibility "1992-11-03 00:35" "1994-06-18" --city-a 東京 --city-b 台北市 --locale zh-hant
+
+# 4. 2027 丁未年感情流年節奏（單人或雙人模式）
+npx -y bazi-solar-term-mcp timing-2027 "1992-11-03 00:35" "1994-06-18 14:20" --city-a 東京 --city-b 台北市 --locale zh-hant
+```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "analyze_bazi_compatibility_summary",
+    "arguments": {
+      "personA": { "birthDateTime": "1992-11-03 00:35", "gender": "male", "city": "東京" },
+      "personB": { "birthDateTime": "1994-06-18", "gender": "female", "city": "台北市" },
+      "locale": "zh-hant"
+    }
+  }
+}
 ```
 
 ---
 
 ## 維護與延伸資源
 
-本開源引擎由 **[Fate Partner](https://fatepartner.com/zh-hant)** 以 MIT 授權維護（僅開源底層確定性曆法工具與公開評測集）。  
-若需要不打分、非宿命、適合雙方共讀的深度雙人八字合盤（免費排盤＋第 01 章試閱），歡迎造訪官網：
+本開源引擎由 **[Fate Partner](https://fatepartner.com/zh-hant)** 以 MIT 授權維護——專注情感的現代八字解讀，像《關係說明書》一樣把互動盲點講成人話，並提供專屬 AI 一對一深度追問與完整 PDF 留存。自主排盤免登入免綁卡即看關係類型、關係讀法與雙人盤面：
 
-- [Fate Partner 繁體中文首頁](https://fatepartner.com/zh-hant)
-- [免費體驗雙人八字合盤](https://fatepartner.com/zh-hant/bazi-marriage)
+- [免費八字排盤與大運](https://fatepartner.com/zh-hant/tools/bazi-chart)
+- [免費查看雙人關係讀法（八字合盤）](https://fatepartner.com/zh-hant/bazi-marriage)
+- [2027 丁未年伴侶感情流年](https://fatepartner.com/zh-hant/annual-2027)
 - [官方事實與方法論](https://fatepartner.com/zh-hant/facts)

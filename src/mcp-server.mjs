@@ -5,17 +5,55 @@
  */
 import readline from 'node:readline';
 import {
+  analyzeBaziCompatibilitySummary,
   auditLlmBaziAnswer,
   calculateBaziChart,
+  check2027LoveTiming,
   checkSolarTermBoundary,
 } from './engine.mjs';
 
 const SERVER_INFO = {
   name: 'bazi-solar-term-mcp',
-  version: '1.1.5',
+  version: '1.2.0',
 };
 
 const PROTOCOL_VERSION = '2024-11-05';
+
+const PERSON_INPUT_SCHEMA = {
+  type: 'object',
+  properties: {
+    birthDateTime: {
+      type: 'string',
+      description:
+        'Local civil birth date and time in "YYYY-MM-DD HH:mm" (or "YYYY-MM-DD" if birth hour is unknown). Range: 1895-2100.',
+    },
+    gender: {
+      type: 'string',
+      enum: ['male', 'female'],
+      description: 'Optional biological/traditional BaZi gender ("male" or "female") for Spouse Star lookup.',
+    },
+    city: {
+      type: 'string',
+      description:
+        'Optional birthplace city name in English, Japanese, or Chinese (e.g., "Tokyo", "Taipei", "New York").',
+    },
+    timeZone: {
+      type: 'string',
+      description: 'Optional explicit IANA time zone (e.g., "Asia/Tokyo", "Asia/Taipei"). Overrides city lookup.',
+    },
+    longitude: {
+      type: 'number',
+      description: 'Optional birthplace longitude in decimal degrees (East positive).',
+    },
+    useTrueSolarTime: {
+      type: 'boolean',
+      description: 'Apply True Solar Time correction (longitude + NOAA equation of time). Default: true.',
+      default: true,
+    },
+  },
+  required: ['birthDateTime'],
+  additionalProperties: false,
+};
 
 export const MCP_TOOLS = [
   {
@@ -101,6 +139,60 @@ export const MCP_TOOLS = [
     },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },
+  {
+    name: 'analyze_bazi_compatibility_summary',
+    description:
+      'Compute a deterministic, non-fatalistic dual BaZi (Four Pillars) relationship synastry summary for two people. Evaluates Day Master interaction (Five Combination / Five-Element flow / Ten Gods), Spouse Palace (Day Branch) dynamics, cross-pillar Year/Month/Day branch harmonies and friction, and Five Elements complementarity—with clean 3-pillar handling when either birth hour is unknown and strictly no numeric compatibility scores.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        personA: {
+          ...PERSON_INPUT_SCHEMA,
+          description: 'Birth data for Person A.',
+        },
+        personB: {
+          ...PERSON_INPUT_SCHEMA,
+          description: 'Birth data for Person B.',
+        },
+        locale: {
+          type: 'string',
+          enum: ['en', 'zh-hant', 'zh-hans', 'ja'],
+          description: 'Preferred locale for next-step Fate Partner tool links (default: "en").',
+          default: 'en',
+        },
+      },
+      required: ['personA', 'personB'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'check_2027_love_timing',
+    description:
+      'Compute deterministic 2027 Ding-Wei (Yin Fire Goat / 丁未) relationship timing signals and all 12 exact solar-term monthly pacing windows for an individual (solo mode) or a couple (when personB is provided). Uses exact UTC solar-term transitions, Spouse Palace vs Wei interactions, Ten Gods, HongLuan/TianXi/Peach Blossom flags, and Tai Sui month signals—calmly distinguishing supportive windows from mindful-communication months without fatalism.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        personA: {
+          ...PERSON_INPUT_SCHEMA,
+          description: 'Birth data for Person A (required).',
+        },
+        personB: {
+          ...PERSON_INPUT_SCHEMA,
+          description: 'Optional birth data for Person B. When supplied, runs in couple synchronization mode.',
+        },
+        locale: {
+          type: 'string',
+          enum: ['en', 'zh-hant', 'zh-hans', 'ja'],
+          description: 'Preferred locale for calendar date-range convention (JST for ja, CST UTC+8 for others) and next-step links (default: "en").',
+          default: 'en',
+        },
+      },
+      required: ['personA'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  },
 ];
 
 export function handleJsonRpcMessage(msg) {
@@ -153,6 +245,10 @@ export function handleJsonRpcMessage(msg) {
         output = checkSolarTermBoundary(args);
       } else if (toolName === 'audit_llm_bazi_answer') {
         output = auditLlmBaziAnswer(args);
+      } else if (toolName === 'analyze_bazi_compatibility_summary') {
+        output = analyzeBaziCompatibilitySummary(args);
+      } else if (toolName === 'check_2027_love_timing') {
+        output = check2027LoveTiming(args);
       } else {
         return {
           jsonrpc: '2.0',

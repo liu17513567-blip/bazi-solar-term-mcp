@@ -2,9 +2,21 @@
 
 [![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
 
-> **立春・二十四節気の厳密な節入り時刻・真太陽時補正・旧サマータイムに対応した、MITライセンスの四柱推命（BaZi）MCPサーバー・CLI・Agent Skill・100件境界ベンチマーク**
+> **立春・二十四節気の厳密な節入り時刻・真太陽時補正・旧サマータイム・二人の相性サマリー・2027年（丁未）の恋愛タイミング計算に対応した、MITライセンスの四柱推命（BaZi）MCPサーバー（v1.2.0）・CLI・Agent Skill・100件境界ベンチマーク**
 
-[English README](./README.md) · [繁體中文 README](./README.zh-Hant.md) · [クラウド Remote MCP 接続ガイド](https://fatepartner.com/ja/mcp) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [公式ファクト・アルゴリズム解説（Fate Partner）](https://fatepartner.com/ja/facts)
+[English README](./README.md) · [繁體中文 README](./README.zh-Hant.md) · [クラウド Remote MCP 接続ガイド](https://fatepartner.com/ja/mcp) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp)
+
+**Fate Partner の無料 Web ツール（登録不要・クレカ不要）：**
+[無料の四柱推命・命式＆大運計算](https://fatepartner.com/ja/tools/bazi-chart) · [二人の四柱推命・関係性マニュアル](https://fatepartner.com/ja/bazi-marriage) · [2027年（丁未）カップルの関係性予報](https://fatepartner.com/ja/annual-2027) · [公式ファクト・アルゴリズム解説](https://fatepartner.com/ja/facts)
+
+---
+
+## v1.2.0 の新機能
+
+従来の命式算出・節入り検証・AI監査の3ツールに加え、LLMコストゼロ・完全確定計算・読み取り専用の2ツールを追加しました（クラウド Remote MCP `https://fatepartner.com/api/mcp` とローカル `npx bazi-solar-term-mcp` の双方で利用可能）：
+
+- **`analyze_bazi_compatibility_summary`（二人の相性・相互作用サマリー）**：日干どうしの干合・五行生剋・通変星（十神）、日支（配偶者宮）の六合・三合半合・六冲・刑・害・破・伏吟、年柱／月柱／日柱の交差関係、表面五行の補完バランスを確定算出します。出生時刻が不明な場合は三柱モードで厳密に計算し（時柱を推測で補完しません）、**点数付けや宿命的な断定は一切行いません**。
+- **`check_2027_love_timing`（2027年・丁未の恋愛タイミング＆12節気月ウィンドウ）**：1人モード（solo）とカップルモード（couple）の両方に対応。2027年丁未の正確な世界時（UTC）節入りに基づく12か月分の推移を、歳月干支タグ・配偶者宮と「未」の相互作用・通変星・紅鸞／天喜／桃花サインとともに整理し、「前に進めやすい月」と「丁寧に話し合いたい月」を穏やかに可視化します（`locale: "ja"` 指定時は日本標準時 JST 基準の日付範囲を返却）。
 
 ---
 
@@ -32,11 +44,18 @@
 
 ---
 
-## 提供する MCP ツール（3種）
+## 提供する MCP ツール（全5種・読み取り専用）
 
 1. **`calculate_bazi_chart`**：節入り時刻・真太陽時（東京／大阪／京都／札幌／福岡／那覇／台北など主要都市内蔵）・旧サマータイム補正を反映した確定四柱命式と日主・五行構成を返却。
+   → Web版ツール：[無料の四柱推命・命式＆大運計算](https://fatepartner.com/ja/tools/bazi-chart)
 2. **`check_solar_term_boundary`**：指定年の二十四節気（分単位）と、生年月日が節入り境界の高リスク帯にあるかを判定。
+   → 暦法仕様：[公式ファクト・アルゴリズム解説](https://fatepartner.com/ja/facts)
 3. **`audit_llm_bazi_answer`**：別のチャットAIが出力した四柱命式を正解と自動照合し、どの柱がなぜズレたかを指摘。
+   → 命式チェック：[無料の四柱推命・命式計算](https://fatepartner.com/ja/tools/bazi-chart)
+4. **`analyze_bazi_compatibility_summary`** *(v1.2 新機能)*：日干・配偶者宮（日支）・年／月／日支の交差関係と五行補完を、点数付けや断定なしで穏やかに整理する二人の相性サマリー。出生時刻不明の三柱にも対応。
+   → 二人の関係性マニュアル＆命式に基づくAI深掘り相談：[二人の四柱推命・相性診断](https://fatepartner.com/ja/bazi-marriage)
+5. **`check_2027_love_timing`** *(v1.2 新機能)*：2027年（丁未）の年間サインと12節気月のリズムを1人／カップル双方で確定算出。
+   → 2027年詳細予報：[2027年（丁未）カップルの関係性予報](https://fatepartner.com/ja/annual-2027)
 
 ---
 
@@ -75,15 +94,41 @@ Claude Desktop / Cursor などの `mcpServers` に `npx` でそのまま登録�
 }
 ```
 
+---
+
+## v1.2 使用例（CLI・JSON-RPC）
+
 ```bash
-# 東京生まれの真太陽時補正つき命式計算（クローン不要）
+# 1. 東京生まれの真太陽時補正つき命式計算（クローン不要）
 npx -y bazi-solar-term-mcp calculate "1992-11-03 00:35" --city 東京
 
-# 節入り境界の近接チェック
-npx -y bazi-solar-term-mcp solar-terms "1991-06-06 12:18"
+# 2. 節入り境界の近接チェック
+npx -y bazi-solar-term-mcp solar-terms "1991-06-06 12:18" --city 大阪
 
-# チャットAIが出した命式の誤り監査
+# 3. チャットAIが出した命式の誤り監査
 npx -y bazi-solar-term-mcp audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 --city 東京
+
+# 4. 二人の相性サマリー（出生時刻不明は YYYY-MM-DD で三柱計算）
+npx -y bazi-solar-term-mcp compatibility "1992-11-03 00:35" "1994-06-18" --city-a 東京 --city-b 台北 --locale ja
+
+# 5. 2027年丁未の恋愛タイミング（1人／カップル両対応・JST基準）
+npx -y bazi-solar-term-mcp timing-2027 "1992-11-03 00:35" "1994-06-18 14:20" --city-a 東京 --city-b 台北 --locale ja
+```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "check_2027_love_timing",
+    "arguments": {
+      "personA": { "birthDateTime": "1992-11-03 00:35", "gender": "male", "city": "東京" },
+      "personB": { "birthDateTime": "1994-06-18 14:20", "gender": "female", "city": "台北" },
+      "locale": "ja"
+    }
+  }
+}
 ```
 
 ---
@@ -91,8 +136,9 @@ npx -y bazi-solar-term-mcp audit "1992-11-03 00:35" 壬申 庚戌 癸未 壬子 
 ## メンテナンス・関連リンク
 
 本ツールは **[Fate Partner](https://fatepartner.com/ja)** によって MIT ライセンスで開発・公開されています。  
-確定的な命式をベースにした、点数付けや宿命的な断定を行わない二人の相性診断（無料命式作成＋第1章プレビュー）は公式サイトをご覧ください：
+二人のすれ違いや相性のクセをわかりやすい「関係性マニュアル」として読み解き、命式データに基づく 1対1 AI 深掘り相談や PDF 保存にも対応。登録不要・クレカ不要で関係タイプ・関係の読み方・二人の命式をプレビューできます：
 
-- [Fate Partner 日本語ホーム](https://fatepartner.com/ja)
-- [無料の四柱推命 相性診断を試す](https://fatepartner.com/ja/bazi-marriage)
+- [無料の四柱推命・命式＆大運計算](https://fatepartner.com/ja/tools/bazi-chart)
+- [無料で関係タイプと読み方を見る（二人の相性診断）](https://fatepartner.com/ja/bazi-marriage)
+- [2027年（丁未）カップルの関係性予報](https://fatepartner.com/ja/annual-2027)
 - [サービス概要・アルゴリズム・公式ファクト](https://fatepartner.com/ja/facts)
