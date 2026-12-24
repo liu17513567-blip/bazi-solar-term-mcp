@@ -4,7 +4,17 @@
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/liu17513567-blip/bazi-solar-term-mcp)
 [![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
 
-> **Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字) MCP Server (v1.2.0), CLI, Agent Skill & 100-Case Solar-Term Boundary Benchmark (MIT)**
+> **Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字) MCP Server (v1.2.0), CLI, Agent Skill & 6-Model 100-Case Solar-Term Boundary Benchmark (MIT)**
+
+**Hosted Remote MCP (Zero Install, Zero Auth, Read-Only Streamable HTTP):**
+
+```text
+https://fatepartner.com/api/mcp
+```
+
+Across our **6-model 100-case universal-UTC boundary benchmark (v1.2)** — including the newly audited **Google Gemini Helium (`Medium`)** at **93.0%** exact (`47,015` tokens, with 5/7 errors caused by a systematic `辛` Xin-day Wu-Shu-Dun hour-stem shift) — `bazi-solar-term-mcp` returns **100.0% exact Four Pillars in `<2 ms` and `0` tokens**.
+
+> ⭐ **Star this repo** if deterministic solar-term math saved your agent from hallucinating charts.
 
 [日本語 README](./README.ja.md) · [繁體中文 README](./README.zh-Hant.md) · [Hosted Remote MCP Guide](https://fatepartner.com/en/mcp) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [npm (`bazi-solar-term-mcp`)](https://www.npmjs.com/package/bazi-solar-term-mcp) · [LobeHub MCP](https://lobehub.com/mcp/liu17513567-blip-bazi-solar-term-mcp)
 
@@ -22,22 +32,24 @@ Two new stateless, read-only, zero-LLM-cost deterministic tools join the core as
 
 ---
 
-## Why This Exists: 5-Model 100-Case Astronomical Boundary Benchmark (v1.1)
+## Why This Exists: 6-Model 100-Case Astronomical Boundary Benchmark (v1.2)
 
-General-purpose LLMs generate tokens probabilistically without an astronomical ephemeris. When asked to compute BaZi / Four Pillars directly from a birthday, fast and non-reasoning models routinely miscalculate Year, Month, Day Master, or Hour Pillars around **Start of Spring (立春)**, the **24 Solar Terms**, **True Solar Time**, **Late Zi hour (23:00–23:59)**, and **historical Daylight Saving Time** — while frontier reasoning models burn tens of thousands of thinking tokens (~5–18 minutes per 100 charts) and still make minute-level solar-term mistakes.
+General-purpose LLMs generate tokens probabilistically without an astronomical ephemeris. When asked to compute BaZi / Four Pillars directly from a birthday, fast and non-reasoning models routinely miscalculate Year, Month, Day Master, or Hour Pillars around **Start of Spring (立春)**, the **24 Solar Terms**, **True Solar Time**, **Late Zi hour (23:00–23:59)**, and **historical Daylight Saving Time** — while strong reasoning models spend tens of thousands of thinking tokens (~1–18 minutes per 100 charts) and can still slip on minute-level solar-term boundaries or deterministic lookup tables.
 
-Using this repository's open-source 100-case universal-UTC boundary benchmark ([`benchmark/bazi-boundary-100.json`](./benchmark/bazi-boundary-100.json), v1.1.0), we audited **5 zero-tool LLMs** on 2026-11-22 ([full multi-model results](./benchmark/multimodel-v1.1-2026-11-22.json)):
+Using this repository's open-source 100-case universal-UTC boundary benchmark ([`benchmark/bazi-boundary-100.json`](./benchmark/bazi-boundary-100.json), v1.1.0), we audited **6 zero-tool LLMs** through 2026-12-24 ([full 6-model v1.2 results](./benchmark/multimodel-v1.2-2026-12-24.json)):
 
 | Model / Engine | Protocol & Reasoning Budget | Exact 4-Pillar | Any-Pillar Error | LiChun Err (25) | 12-Jie Err (25) | True Solar Time Err (20) | Late Zi Err (15) | Historical DST Err (15) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **DeepSeek-Chat** | Non-reasoning REST API (`temp=0`, 1/call) | **22.0%** | **78.0%** | 72.0% | 48.0% | **100.0%** | 86.7% | **100.0%** |
-| **Gemini 3.8 Flash** (`Medium`) | Zero-tool blind 50×2 (~53k thinking tokens) | **56.0%** | **44.0%** | 12.0% | **48.0%** | **95.0%** | 33.3% | 33.3% |
-| **Claude Sonnet 5.5** (`Medium`) | Zero-tool blind 50×2 (~49k thinking tokens) | **84.0%** | **16.0%** | 16.0% | **32.0%** | 10.0% | 6.7% | 6.7% |
-| **Claude Opus 5.5** (`Medium`) | Zero-tool blind 50×2 (~38k thinking tokens) | **96.0%** | **4.0%** | 0.0% | **12.0%** | 0.0% | 6.7% | 0.0% |
-| **Gemini 4 Carbon** (`Medium`) | Zero-tool blind 50×2 (**~105k thinking tokens / ~18m**) | **100.0%** | **0.0%** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| **Gemini 3.8 Flash** (`Medium`) | Zero-tool blind 50×2 (`~53k` tokens) | **56.0%** | **44.0%** | 12.0% | **48.0%** | **95.0%** | 33.3% | 33.3% |
+| **Claude Sonnet 5.5** (`Medium`) | Zero-tool blind 50×2 (`~49k` tokens) | **84.0%** | **16.0%** | 16.0% | **32.0%** | 10.0% | 6.7% | 6.7% |
+| **Gemini Helium** (`Medium`) *(New in v1.2)* | Zero-tool blind 50×2 (`47,015` tokens / 80s & 72s) | **93.0%** | **7.0%** | **0.0%** | 4.0% | 10.0% | **26.7%** | **0.0%** |
+| **Claude Opus 5.5** (`Medium`) | Zero-tool blind 50×2 (`~38k` tokens) | **96.0%** | **4.0%** | 0.0% | **12.0%** | 0.0% | 6.7% | 0.0% |
+| **Gemini 4 Carbon** (`Medium`) | Zero-tool blind 50×2 (**~105k tokens / ~18m**) | **100.0%** | **0.0%** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | **`bazi-solar-term-mcp` (MIT)** | Deterministic ephemeris (**<2 ms / 0 tokens**) | **100.0%** | **0.0%** | **0.0%** | **0.0%** | **0.0%** | **0.0%** | **0.0%** |
 
 > **Methodological transparency notes**:
+> - **v1.2.0 Finding (`Gemini Helium (Medium)`, 2026-12-24)**: Evaluated under the identical zero-tool blind 50×2 protocol (`zeroToolVerified: true`, `47,015` output/thinking tokens across two parallel batches taking 80s and 72s). Gemini Helium jumps **+37 pp** over `Gemini 3.8 Flash (Medium)` and outperforms `Claude Sonnet 5.5 (Medium)` (84.0%), achieving **100% (25/25)** on Start of Spring (LiChun), **100% (15/15)** on Historical DST, and **100%** on Year and Day Pillars. Notably, **5 of its 7 errors** (`BZ-057`, `BZ-069`, `BZ-076`, `BZ-084`, `BZ-085`) stem from a single systematic lookup-table slip: on `辛` (Xin) Day Master charts, it shifted the Wu-Shu-Dun (Five-Rats-Escape) Hour Stem rule by `-2` (`乙/庚 -> 丙` instead of `丙/辛 -> 戊`); the remaining 2 misses (`BZ-039` 2001-05-05 LiXia, `BZ-077` 1997-09-07 BaiLu) were minute-level solar-term Month Pillar boundary slips. Even a model that masters astronomical boundaries can fail silently on one memorized stem-lookup rule — highlighting why deterministic chart math belongs in a `<2 ms`, `0-token` MCP tool.
 > - **Upper-bound condition**: Every test prompt explicitly supplied city longitude, IANA time zone, `TST=YES/NO` flag, and DST/Late-Zi rules. Casual consumer chat prompts without longitude or DST reminders exhibit even higher error rates.
 > - **Excluded model**: `GPT-OSS 120B (Medium)` refused zero-tool computation on Attempt 1 and collapsed into repeated placeholder strings (`甲子|甲子|甲子|甲子`) under 50-case batching on Attempt 2; excluded to avoid strawmanning.
 > - **v1.1.0 Changelog (Open-Source Audit Win)**: Cross-model disagreement auditing caught a 1-hour cross-timezone solar-term bug in v1.0.0 affecting 10 Japan (`Asia/Tokyo`, UTC+9) boundary cases (`lunar-javascript` returns solar terms in UTC+8). v1.1.0 aligns all Year/Month solar-term comparisons to universal UTC instants (`birthUtcMs >= solarTermUtcMs`), verified across JST (UTC+9), CST (UTC+8), and EST (UTC-5).
