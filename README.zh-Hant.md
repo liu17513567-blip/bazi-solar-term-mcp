@@ -1,6 +1,8 @@
 # bazi-solar-term-mcp（確定性八字節氣排盤 MCP 伺服器）
 
 [![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-liu17513567-blip-bazi-solar-term-mcp-dfca3b48/badge.svg)](https://www.tensorblock.co/mcp/servers/github-liu17513567-blip-bazi-solar-term-mcp-dfca3b48)
+
 
 > **支援立春與二十四節氣分鐘級交節、台灣／日本真太陽時校正、歷史夏令時回撥、雙人八字合盤摘要與 2027 丁未年感情節奏查詢的 MIT 開源 MCP 伺服器（v1.2.0）、CLI、Agent Skill 與 6 大模型 100 組天文邊界基準測試集**
 

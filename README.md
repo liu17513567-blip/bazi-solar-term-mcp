@@ -3,6 +3,8 @@
 [![bazi-solar-term-mcp MCP server](https://glama.ai/mcp/servers/liu17513567-blip/bazi-solar-term-mcp/badges/card.svg)](https://glama.ai/mcp/servers/liu17513567-blip/bazi-solar-term-mcp)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/liu17513567-blip/bazi-solar-term-mcp)
 [![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-liu17513567-blip-bazi-solar-term-mcp-dfca3b48/badge.svg)](https://www.tensorblock.co/mcp/servers/github-liu17513567-blip-bazi-solar-term-mcp-dfca3b48)
+
 
 > **Deterministic BaZi (Four Pillars of Destiny / 四柱推命 / 八字) MCP Server (v1.2.0), CLI, Agent Skill & 6-Model 100-Case Solar-Term Boundary Benchmark (MIT)**
 

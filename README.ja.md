@@ -1,6 +1,8 @@
 # bazi-solar-term-mcp（四柱推命・二十四節気 確定計算 MCP サーバー）
 
 [![BaZi Solar Term MCP server](https://mcprush.com/badge/bazi-solar-term-mcp/card.svg)](https://mcprush.com/to/bazi-solar-term-mcp?ref=badge)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-liu17513567-blip-bazi-solar-term-mcp-dfca3b48/badge.svg)](https://www.tensorblock.co/mcp/servers/github-liu17513567-blip-bazi-solar-term-mcp-dfca3b48)
+
 
 > **立春・二十四節気の厳密な節入り時刻・真太陽時補正・旧サマータイム・二人の相性サマリー・2027年（丁未）の恋愛タイミング計算に対応した、MITライセンスの四柱推命（BaZi）MCPサーバー（v1.2.0）・CLI・Agent Skill・主要6モデル100件境界ベンチマーク**
 
